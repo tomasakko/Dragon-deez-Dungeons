@@ -1,6 +1,4 @@
 import { Component, ElementRef, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
-import { ConfirmService } from '../../../shared/ui/confirm-dialog/confirm.service';
-import { FileButton } from '../../../shared/ui/file-button/file-button';
 import { MapUploadDialog } from '../../../shared/ui/map-upload-dialog/map-upload-dialog';
 import { titleFromFileName } from '../../../shared/util/text';
 import { PlayerStageService } from '../../../suite/presentation/player-stage.service';
@@ -16,6 +14,7 @@ import { battlemapMaps } from '../suite/battlemap.sidebar';
 import { AreaEditor } from './area-editor/area-editor';
 import { AreaDraft } from './board/area-draft';
 import { BoardViewport } from './board/board-viewport';
+import { ConfirmService, FileButton } from '@tomasakko/suite-ui-angular';
 
 /** Toolbar tools; with none chosen, dragging pans the DM's own view. */
 type Tool = 'draw' | 'view';

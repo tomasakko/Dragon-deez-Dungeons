@@ -70,6 +70,21 @@ src/app/
     ui/, util/
 ```
 
+## Design system: the app suite
+
+Design tokens, the colour themes and the shared building blocks come from Toma's app suite,
+[`tomasakko/app-suite`](https://github.com/tomasakko/app-suite), shared with Crippled Toe and future apps:
+
+- `@tomasakko/suite-tokens` (CSS variables for every theme, plus base styles): imported at the top of `src/styles.css`.
+  App-only layout values (gutters, the older `--font-ui` / `--radius-tab` names) stay in `styles.css`.
+- `@tomasakko/suite-ui-angular`: `suite-modal-dialog`, `suite-confirm-dialog` + `ConfirmService`, `suite-file-button`,
+  `suite-dropdown-picker` and `suite-theme-menu` + `ThemeService` (configured in `app.config.ts` with this app's
+  themes: grey, bordeaux, dark blue).
+
+Both are installed from the suite's GitHub release tarballs (see `package.json`). To change a shared component or a
+token, change it in app-suite, release a new version, then update the two URLs here. App-specific UI (maps, water,
+statblocks, initiative tracker) stays in this repo.
+
 Rules of thumb:
 
 - **What players see** is decided in one place: `PlayerStageService` holds a single stage (`{ app, mapId, mode }`),

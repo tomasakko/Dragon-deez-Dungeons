@@ -3,7 +3,7 @@
 
   @if (!current()) {
     <div class="empty">
-      <app-file-button label="Add Worldmap" icon="add_circle" [link]="true" (fileSelected)="onFileSelected($event)" />
+      <suite-file-button label="Add Worldmap" icon="add_circle" [link]="true" (fileSelected)="onFileSelected($event)" />
     </div>
   }
 
@@ -23,7 +23,7 @@
 
   @if (current()) {
     <div class="map-tools" role="toolbar" aria-label="World map tools" aria-orientation="vertical">
-      <app-file-button class="tool" label="Add worldmap" icon="add_circle" (fileSelected)="onFileSelected($event)" />
+      <suite-file-button class="tool" label="Add worldmap" icon="add_circle" (fileSelected)="onFileSelected($event)" />
       <button
         type="button"
         class="tool"
