@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { ModalDialog } from '../modal-dialog/modal-dialog';
+import { ModalDialog } from '@tomasakko/suite-ui-angular';
 
 /** Asks for the title of an uploaded map. */
 @Component({

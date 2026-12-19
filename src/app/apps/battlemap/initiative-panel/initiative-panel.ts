@@ -1,10 +1,10 @@
 import { Component, ElementRef, afterRenderEffect, computed, inject, signal } from '@angular/core';
-import { ConfirmService } from '../../../shared/ui/confirm-dialog/confirm.service';
 import type { Combatant } from '../domain/model';
 import { InitiativeService } from '../state/initiative.service';
 import { StatblockCard } from '../statblock-card/statblock-card';
 import { CombatantForm } from './combatant-form/combatant-form';
 import { CombatantRow } from './combatant-row/combatant-row';
+import { ConfirmService } from '@tomasakko/suite-ui-angular';
 
 @Component({
   selector: 'app-initiative-panel',

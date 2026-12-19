@@ -1,12 +1,12 @@
 import { Component, output } from '@angular/core';
-import { ModalDialog } from '../../shared/ui/modal-dialog/modal-dialog';
+import { ModalDialog } from '@tomasakko/suite-ui-angular';
 
 /** Opened from the help icon in the top right. For now it only credits the icon set. */
 @Component({
   selector: 'app-help-dialog',
   imports: [ModalDialog],
   template: `
-    <app-modal-dialog
+    <suite-modal-dialog
       heading="Help"
       submitLabel="Close"
       [cancelLabel]="null"
@@ -24,7 +24,7 @@ import { ModalDialog } from '../../shared/ui/modal-dialog/modal-dialog';
           >.
         </p>
       </section>
-    </app-modal-dialog>
+    </suite-modal-dialog>
   `,
   styles: `
     h3 {
