@@ -14,8 +14,6 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { ConfirmService } from '../../../shared/ui/confirm-dialog/confirm.service';
-import { FileButton } from '../../../shared/ui/file-button/file-button';
 import { MapUploadDialog } from '../../../shared/ui/map-upload-dialog/map-upload-dialog';
 import { titleFromFileName } from '../../../shared/util/text';
 import { PlayerStageService } from '../../../suite/presentation/player-stage.service';
@@ -27,6 +25,7 @@ import { BattlemapLinks } from './battlemap-links';
 import { WorldmapLeaflet } from './leaflet-map';
 import { MarkerGlyph } from '../marker-glyph/marker-glyph';
 import { MarkerPopup } from './marker-popup/marker-popup';
+import { ConfirmService, FileButton } from '@tomasakko/suite-ui-angular';
 
 const APP_ID = 'worldmap';
 

@@ -1,8 +1,8 @@
 import { computed, inject } from '@angular/core';
-import { ConfirmService } from '../../../shared/ui/confirm-dialog/confirm.service';
 import { PlayerStageService } from '../../../suite/presentation/player-stage.service';
 import type { MapSource } from '../../../suite/shell/panel-tabs.service';
 import { BattlemapStore } from '../state/battlemap.store';
+import { ConfirmService } from '@tomasakko/suite-ui-angular';
 
 /**
  * The battlemaps as the sidebar, the tab strip and links from other apps see them.

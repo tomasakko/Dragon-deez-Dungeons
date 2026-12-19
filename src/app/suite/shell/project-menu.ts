@@ -7,8 +7,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { ConfirmService } from '../../shared/ui/confirm-dialog/confirm.service';
 import { ProjectService } from '../project.service';
+import { ConfirmService } from '@tomasakko/suite-ui-angular';
 
 /** Project name (click to rename) with a dropdown for saving and loading the project file. */
 @Component({
