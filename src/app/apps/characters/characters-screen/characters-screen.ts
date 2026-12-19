@@ -2,11 +2,11 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
-import { ConfirmService } from '../../../shared/ui/confirm-dialog/confirm.service';
 import { Character, characterName, characterSummary } from '../domain/model';
 import { NewCharacter } from '../new-character/new-character';
 import { StatblockPanel } from '../statblock-panel/statblock-panel';
 import { CharactersStore } from '../state/characters.store';
+import { ConfirmService } from '@tomasakko/suite-ui-angular';
 
 /** The Characters app: every character on the left, the selected one (or a new one) on the right. */
 @Component({

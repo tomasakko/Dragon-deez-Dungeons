@@ -1,7 +1,7 @@
 import { computed, inject } from '@angular/core';
-import { ConfirmService } from '../../../shared/ui/confirm-dialog/confirm.service';
 import type { MapSource } from '../../../suite/shell/panel-tabs.service';
 import { WorldmapStore } from '../state/worldmap.store';
+import { ConfirmService } from '@tomasakko/suite-ui-angular';
 
 /**
  * The world maps as the sidebar and the tab strip see them.

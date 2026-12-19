@@ -1,6 +1,5 @@
 import { Component, ElementRef, afterNextRender, computed, inject, input, output, signal, viewChild } from '@angular/core';
 import { CreatureService } from '../../../shared/creatures/creature.service';
-import { ConfirmService } from '../../../shared/ui/confirm-dialog/confirm.service';
 import type { Combatant } from '../domain/model';
 import { InitiativeService } from '../state/initiative.service';
 import type { Ability, Movement, Statblock } from '../../../shared/creatures/statblock';
@@ -10,6 +9,7 @@ import { StatblockEditor } from '../../../shared/creatures/statblock-view/statbl
 import type { EntryKey, StatblockSection } from '../../../shared/creatures/statblock-view/statblock-editor/statblock-editor';
 import { statblockEdits } from '../../../shared/creatures/statblock-view/statblock-edits';
 import type { StatblockNumberKey, StatblockTextKey } from '../../../shared/creatures/statblock-view/statblock-edits';
+import { ConfirmService } from '@tomasakko/suite-ui-angular';
 
 
 @Component({

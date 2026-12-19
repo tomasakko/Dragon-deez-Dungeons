@@ -1,15 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { booleanPref } from './shared/storage/local-pref';
-import { ConfirmDialog } from './shared/ui/confirm-dialog/confirm-dialog';
 import { AppNav } from './suite/shell/app-nav';
 import { HelpDialog } from './suite/shell/help-dialog';
 import { PanelTabs } from './suite/shell/panel-tabs';
 import { PanelTabsService } from './suite/shell/panel-tabs.service';
 import { SearchBar } from './suite/search/search-bar';
 import { ProjectMenu } from './suite/shell/project-menu';
-import { ThemeMenu } from './suite/shell/theme-menu';
 import { TabService } from './suite/tab.service';
+import { ConfirmDialog, ThemeMenu } from '@tomasakko/suite-ui-angular';
 
 const collapsedPref = booleanPref('dnd-suite-sidebar-collapsed', false);
 

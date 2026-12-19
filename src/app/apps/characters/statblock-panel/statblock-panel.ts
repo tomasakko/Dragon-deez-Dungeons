@@ -13,9 +13,9 @@ import type {
   StatblockSection,
 } from '../../../shared/creatures/statblock-view/statblock-editor/statblock-editor';
 import type { EntryChange } from '../../../shared/creatures/statblock-view/statblock-entries/statblock-entries';
-import { ConfirmService } from '../../../shared/ui/confirm-dialog/confirm.service';
 import type { StatblockCharacter } from '../domain/model';
 import { CharactersStore } from '../state/characters.store';
+import { ConfirmService } from '@tomasakko/suite-ui-angular';
 
 /** An NPC or enemy statblock: read it at the table, or edit it and save. */
 @Component({

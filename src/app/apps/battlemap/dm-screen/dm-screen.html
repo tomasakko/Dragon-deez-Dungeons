@@ -93,7 +93,7 @@
       </svg>
     } @else {
       <div class="empty">
-        <app-file-button label="Add Battlemap" icon="add_circle" [link]="true" (fileSelected)="onFileSelected($event)" />
+        <suite-file-button label="Add Battlemap" icon="add_circle" [link]="true" (fileSelected)="onFileSelected($event)" />
       </div>
     }
   </main>
@@ -153,7 +153,7 @@
       }
 
       <div class="map-tools" role="toolbar" aria-label="Battlemap tools" aria-orientation="vertical">
-        <app-file-button class="tool" label="Add battlemap" icon="add_circle" (fileSelected)="onFileSelected($event)" />
+        <suite-file-button class="tool" label="Add battlemap" icon="add_circle" (fileSelected)="onFileSelected($event)" />
         <button
           type="button"
           class="tool"
