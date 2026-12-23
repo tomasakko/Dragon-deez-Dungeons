@@ -2,15 +2,17 @@ import { ABILITIES, MOVEMENTS } from '../../../shared/creatures/statblock';
 import type { Ability, Movement, StatEntry, Statblock } from '../../../shared/creatures/statblock';
 import type { Schema } from '../../../shared/storage/persisted-state';
 import type { Character, CharactersState } from './model';
+import type { Answer, QuestionnaireResult } from './questionnaire';
 
 /**
  * Saved Characters data.
- * - Version 1: `CharactersState`, a list of NPC/enemy statblocks.
+ * - Version 1: a list of NPC/enemy statblocks.
+ * - Version 2: `CharactersState`, which can also hold characters made with the questionnaire.
  */
 export const CHARACTERS_SCHEMA: Schema<CharactersState> = {
   name: 'characters',
-  version: 1,
-  // Nothing was saved before version 1.
+  version: 2,
+  // Version 1 characters are still valid as they are; version 2 only added a kind.
   migrate: (data) => data,
   validate: validateState,
 };
@@ -32,10 +34,13 @@ function validateState(saved: unknown): CharactersState {
 /** Characters of a kind this version doesn't know are left out. */
 function validateCharacter(saved: unknown): Character | null {
   const data = saved as Partial<
-    Record<'id' | 'kind' | 'statblock' | 'baseCreature', unknown>
+    Record<'id' | 'kind' | 'statblock' | 'baseCreature' | 'profile', unknown>
   > | null;
   if (!data || typeof data !== 'object' || typeof data.id !== 'string' || !data.id) {
     throw new Error('Invalid character data');
+  }
+  if (data.kind === 'questionnaire') {
+    return { id: data.id, kind: 'questionnaire', profile: validateProfile(data.profile) };
   }
   if (data.kind !== 'statblock') {
     return null;
@@ -45,6 +50,27 @@ function validateCharacter(saved: unknown): Character | null {
     kind: 'statblock',
     statblock: validateStatblock(data.statblock),
     ...(typeof data.baseCreature === 'string' ? { baseCreature: data.baseCreature } : {}),
+  };
+}
+
+function validateProfile(saved: unknown): QuestionnaireResult {
+  const data = saved as Partial<Record<keyof QuestionnaireResult, unknown>> | null;
+  if (!data || typeof data !== 'object' || typeof data.name !== 'string') {
+    throw new Error('Invalid character');
+  }
+  return {
+    name: data.name,
+    gender: text(data.gender),
+    species: text(data.species),
+    lineage: text(data.lineage),
+    age: text(data.age),
+    alignment: text(data.alignment),
+    background: text(data.background),
+    build: text(data.build),
+    answers: list(data.answers, (item: Partial<Record<keyof Answer, unknown>>) => ({
+      question: text(item.question),
+      answer: text(item.answer),
+    })),
   };
 }
 

@@ -2,8 +2,9 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
-import { Character, characterName, characterSummary } from '../domain/model';
+import { Character, characterIcon, characterName, characterSummary } from '../domain/model';
 import { NewCharacter } from '../new-character/new-character';
+import { ProfileSummary } from '../profile-summary/profile-summary';
 import { StatblockPanel } from '../statblock-panel/statblock-panel';
 import { CharactersStore } from '../state/characters.store';
 import { ConfirmService } from '@tomasakko/suite-ui-angular';
@@ -11,7 +12,7 @@ import { ConfirmService } from '@tomasakko/suite-ui-angular';
 /** The Characters app: every character on the left, the selected one (or a new one) on the right. */
 @Component({
   selector: 'app-characters-screen',
-  imports: [NewCharacter, StatblockPanel],
+  imports: [NewCharacter, ProfileSummary, StatblockPanel],
   templateUrl: './characters-screen.html',
   styleUrl: './characters-screen.css',
 })
@@ -42,6 +43,7 @@ export class CharactersScreen {
 
   protected readonly name = characterName;
   protected readonly summary = characterSummary;
+  protected readonly icon = characterIcon;
 
   protected select(character: Character): void {
     this.justCreated.set(null);

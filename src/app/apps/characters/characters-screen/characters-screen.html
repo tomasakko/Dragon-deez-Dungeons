@@ -29,7 +29,7 @@
             [attr.aria-current]="character.id === selected()?.id ? 'true' : null"
             (click)="select(character)"
           >
-            <span class="icon" aria-hidden="true">skull</span>
+            <span class="icon" aria-hidden="true">{{ icon(character) }}</span>
             <span class="text">
               <span class="name">{{ name(character) }}</span>
               <span class="summary">{{ summary(character) }}</span>
@@ -56,7 +56,9 @@
       <header class="detail-header">
         <div>
           <h2>{{ name(character) }}</h2>
-          <p class="kind">NPC / enemy statblock</p>
+          <p class="kind">
+            {{ character.kind === 'statblock' ? 'NPC / enemy statblock' : 'Player character' }}
+          </p>
         </div>
         <div class="actions">
           <button type="button" (click)="duplicate(character)">
@@ -69,10 +71,14 @@
           </button>
         </div>
       </header>
-      <app-statblock-panel
-        [character]="character"
-        [startEditing]="justCreated() === character.id"
-      />
+      @if (character.kind === 'statblock') {
+        <app-statblock-panel
+          [character]="character"
+          [startEditing]="justCreated() === character.id"
+        />
+      } @else {
+        <app-profile-summary [profile]="character.profile" />
+      }
     } @else {
       @if (missing()) {
         <p class="error" role="alert">That character doesn't exist any more.</p>

@@ -1,10 +1,11 @@
 import type { Statblock } from '../../../shared/creatures/statblock';
+import type { QuestionnaireResult } from './questionnaire';
 
 /**
  * A character made in the Characters app, kept apart from any battlemap.
- * For now every character is an NPC/enemy statblock; `kind` leaves room for other kinds later.
+ * `kind` tells an NPC/enemy statblock from a player character made with the questionnaire.
  */
-export type Character = StatblockCharacter;
+export type Character = StatblockCharacter | QuestionnaireCharacter;
 
 export interface StatblockCharacter {
   id: string;
@@ -12,6 +13,12 @@ export interface StatblockCharacter {
   statblock: Statblock;
   /** Bestiary creature it was started from, if any; shown as a hint and used to reset it. */
   baseCreature?: string;
+}
+
+export interface QuestionnaireCharacter {
+  id: string;
+  kind: 'questionnaire';
+  profile: QuestionnaireResult;
 }
 
 /** Everything the Characters app saves. */
@@ -22,11 +29,20 @@ export interface CharactersState {
 export const EMPTY_CHARACTERS: CharactersState = { characters: [] };
 
 export function characterName(character: Character): string {
-  return character.statblock.name.trim() || 'Unnamed character';
+  const { name } = character.kind === 'statblock' ? character.statblock : character.profile;
+  return name.trim() || 'Unnamed character';
 }
 
-/** Short grey text under the name in the list, e.g. "Medium humanoid". */
+/** Short grey text under the name in the list, e.g. "Medium humanoid" or "Elf, Thief Rogue". */
 export function characterSummary(character: Character): string {
+  if (character.kind === 'questionnaire') {
+    return `${character.profile.species}, ${character.profile.build}`;
+  }
   const { size, type } = character.statblock;
   return [size, type].filter((part) => part.trim()).join(' ') || 'Statblock';
+}
+
+/** Icon for a character in lists and search results. */
+export function characterIcon(character: Character): string {
+  return character.kind === 'statblock' ? 'skull' : 'person';
 }

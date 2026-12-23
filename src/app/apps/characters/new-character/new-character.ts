@@ -1,11 +1,13 @@
 import { Component, computed, inject, output, signal } from '@angular/core';
 import { CreatureService } from '../../../shared/creatures/creature.service';
 import { blankStatblock } from '../../../shared/creatures/statblock-view/statblock-edits';
+import { Questionnaire } from '../questionnaire/questionnaire';
 import { CharactersStore } from '../state/characters.store';
 
-/** Makes a new NPC/enemy statblock, blank or copied from the Monster Manual. */
+/** Makes a new character: through the questionnaire, or an NPC/enemy statblock. */
 @Component({
   selector: 'app-new-character',
+  imports: [Questionnaire],
   templateUrl: './new-character.html',
   styleUrl: './new-character.css',
 })
@@ -15,6 +17,9 @@ export class NewCharacter {
 
   /** The new character's id. */
   readonly created = output<string>();
+
+  /** The questionnaire is open instead of the choices. */
+  protected readonly answering = signal(false);
 
   protected readonly creatureList = this.creatures.types;
   protected readonly creaturesLoading = this.creatures.loading;
