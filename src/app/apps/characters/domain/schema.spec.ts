@@ -1,12 +1,27 @@
 import { fromSaved, toEnvelope } from '../../../shared/storage/persisted-state';
 import { blankStatblock } from '../../../shared/creatures/statblock-view/statblock-edits';
-import type { CharactersState } from './model';
+import type { CharactersState, StatblockCharacter } from './model';
 import { CHARACTERS_SCHEMA } from './schema';
 
 const state: CharactersState = {
   characters: [
     { id: 'a', kind: 'statblock', statblock: blankStatblock('Bandit'), baseCreature: 'MM-bandit' },
     { id: 'b', kind: 'statblock', statblock: blankStatblock('Guard') },
+    {
+      id: 'c',
+      kind: 'questionnaire',
+      profile: {
+        name: 'Elara',
+        gender: 'Female',
+        species: 'Elf',
+        lineage: 'Drow',
+        age: '120',
+        alignment: 'Neutral',
+        background: 'Criminal',
+        build: 'Thief Rogue',
+        answers: [{ question: 'What was your life like?', answer: 'In the shadows' }],
+      },
+    },
   ],
 };
 
@@ -15,9 +30,15 @@ describe('characters saved data', () => {
     expect(fromSaved(CHARACTERS_SCHEMA, toEnvelope(CHARACTERS_SCHEMA, state))).toEqual(state);
   });
 
+  it('keeps the statblocks saved by version 1', () => {
+    const characters = state.characters.filter((c) => c.kind === 'statblock');
+    const saved = { schema: 'characters', version: 1, savedAt: 0, data: { characters } };
+    expect(fromSaved(CHARACTERS_SCHEMA, saved)).toEqual({ characters });
+  });
+
   it('fills in missing statblock fields', () => {
     const saved = { characters: [{ id: 'a', kind: 'statblock', statblock: { name: 'Old' } }] };
-    const [character] = fromSaved(CHARACTERS_SCHEMA, saved).characters;
+    const character = fromSaved(CHARACTERS_SCHEMA, saved).characters[0] as StatblockCharacter;
     expect(character.statblock.name).toBe('Old');
     expect(character.statblock.abilities.str).toBe(10);
     expect(character.statblock.traits).toEqual([]);

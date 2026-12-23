@@ -1,0 +1,18 @@
+<div class="profile">
+  <dl class="facts">
+    @for (fact of facts(); track fact.label) {
+      <div>
+        <dt>{{ fact.label }}</dt>
+        <dd>{{ fact.value }}</dd>
+      </div>
+    }
+  </dl>
+
+  <h3>Answers</h3>
+  <dl class="answers">
+    @for (item of profile().answers; track $index) {
+      <dt>{{ item.question }}</dt>
+      <dd>{{ item.answer }}</dd>
+    }
+  </dl>
+</div>

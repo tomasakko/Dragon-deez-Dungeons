@@ -1,0 +1,43 @@
+:host {
+  display: block;
+  max-width: 44rem;
+}
+
+.section {
+  margin: 0 0 4px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+h2 {
+  margin: 0 0 14px;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+input {
+  width: 100%;
+  max-width: 20rem;
+}
+
+.options {
+  display: grid;
+  gap: 8px;
+}
+
+.option {
+  text-align: left;
+  line-height: 1.4;
+
+  strong {
+    display: block;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}

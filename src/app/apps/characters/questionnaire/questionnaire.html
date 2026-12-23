@@ -1,0 +1,48 @@
+@if (step(); as s) {
+  @if (s.section !== s.question.text) {
+    <p class="section">{{ s.section }}</p>
+  }
+  @if (s.question.input; as type) {
+    <form (submit)="$event.preventDefault(); answerTyped()">
+      <h2>
+        <label for="questionnaire-answer">{{ s.question.text }}</label>
+      </h2>
+      <input
+        #focusTarget
+        id="questionnaire-answer"
+        autocomplete="off"
+        [type]="type"
+        [attr.min]="type === 'number' ? 0 : null"
+        [value]="typed()"
+        (input)="typed.set(value($event))"
+      />
+      <div class="actions">
+        <button type="button" (click)="back()">Back</button>
+        <button type="submit" class="primary" [disabled]="!typed().trim()">Next</button>
+      </div>
+    </form>
+  } @else {
+    <h2 #focusTarget tabindex="-1">{{ s.question.text }}</h2>
+    <div class="options">
+      @for (option of s.question.options; track option.text) {
+        <button type="button" class="option" (click)="answer(option.text)">
+          @if (option.title) {
+            <strong>{{ option.title }}</strong>
+          }
+          {{ option.text }}
+        </button>
+      }
+    </div>
+    <div class="actions">
+      <button type="button" (click)="back()">Back</button>
+    </div>
+  }
+} @else if (result(); as r) {
+  <p class="section">Your character</p>
+  <h2 #focusTarget tabindex="-1">{{ r.name }}</h2>
+  <app-profile-summary [profile]="r" />
+  <div class="actions">
+    <button type="button" (click)="back()">Back</button>
+    <button type="button" class="primary" (click)="save()">Save character</button>
+  </div>
+}

@@ -3,6 +3,7 @@ import type { Statblock } from '../../../shared/creatures/statblock';
 import { PersistedState } from '../../../shared/storage/persisted-state';
 import { newId } from '../../../shared/util/id';
 import { Character, CharactersState, EMPTY_CHARACTERS, characterName } from '../domain/model';
+import type { QuestionnaireResult } from '../domain/questionnaire';
 import { CHARACTERS_SCHEMA } from '../domain/schema';
 
 /** The Characters app's data, and the only copy of it. */
@@ -48,6 +49,12 @@ export class CharactersStore {
     return character.id;
   }
 
+  createFromQuestionnaire(profile: QuestionnaireResult): string {
+    const character: Character = { id: newId(), kind: 'questionnaire', profile };
+    this.commit({ characters: [...this.state().characters, character] });
+    return character.id;
+  }
+
   setStatblock(id: string, statblock: Statblock): void {
     this.commit({
       characters: this.state().characters.map((c) => (c.id === id ? { ...c, statblock } : c)),
@@ -62,7 +69,8 @@ export class CharactersStore {
     }
     const copy = structuredClone(original);
     copy.id = newId();
-    copy.statblock.name = `${characterName(original)} (copy)`;
+    const named = copy.kind === 'statblock' ? copy.statblock : copy.profile;
+    named.name = `${characterName(original)} (copy)`;
     this.commit({ characters: [...this.state().characters, copy] });
     return copy.id;
   }
