@@ -290,6 +290,11 @@ button:focus-visible {
   opacity: 0;
 }
 
+/* The fold toggle is hidden too, so its room goes to the icon. */
+.collapsed .app.has-maps .label {
+  margin-right: 0;
+}
+
 .collapsed .maps-toggle {
   opacity: 0;
   pointer-events: none;
