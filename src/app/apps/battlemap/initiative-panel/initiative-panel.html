@@ -2,12 +2,19 @@
   <app-combatant-form />
 
   <div class="turn-controls" role="group" aria-label="Turn controls">
-    <button type="button" [disabled]="combatants().length === 0" (click)="previous()">Previous</button>
-    <button type="button" [disabled]="combatants().length === 0" (click)="next()">
+    <button type="button" [disabled]="combatants().length === 0" (click)="previous()">
+      <app-game-icon name="previous-button" />
+      Previous
+    </button>
+    <button type="button" class="primary" [disabled]="combatants().length === 0" (click)="next()">
+      <app-game-icon name="next-button" />
       {{ activeId() ? 'Next turn' : 'Start' }}
     </button>
     @if (activeId()) {
-      <button type="button" class="end" (click)="endCombat()">End combat</button>
+      <button type="button" class="end danger" (click)="endCombat()">
+        <app-game-icon name="flying-flag" />
+        End combat
+      </button>
     }
   </div>
 </div>

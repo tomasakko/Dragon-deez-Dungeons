@@ -71,7 +71,7 @@ app-panel-tabs {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--color-text);
+  color: var(--color-accent);
   cursor: pointer;
 }
 

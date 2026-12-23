@@ -88,12 +88,26 @@
   border: 0;
   border-radius: 8px;
   background: none;
-  color: inherit;
   cursor: pointer;
 }
 
 button.tool:hover:not(:disabled) {
   background: rgb(255 255 255 / 12%);
+}
+
+/* Tools use the second accent; the active one the main accent, and green means players see it. */
+.tool,
+.mini {
+  color: var(--color-accent-alt);
+}
+
+.tool.active {
+  color: var(--color-accent);
+}
+
+.tool.shown,
+.mini.shown {
+  color: var(--color-gain);
 }
 
 /* Active tool: a #626262 tab that runs from the toolbar's left edge (and into the tracker). */
@@ -142,12 +156,21 @@ button.tool:hover:not(:disabled) {
 
 .tracker-head h2 {
   margin: 0;
-  padding: 8px 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
   min-width: 144px;
   border-radius: var(--radius-tab) 0 var(--radius-tab) 0;
   background: var(--color-bg);
+  color: var(--color-accent);
   font-size: 16px;
   font-weight: 400;
+}
+
+.tracker-head h2 .icon {
+  width: 18px;
+  height: 18px;
 }
 
 .tracker-actions {
@@ -171,7 +194,6 @@ button.tool:hover:not(:disabled) {
   border: 0;
   border-radius: 6px;
   background: none;
-  color: var(--color-text);
   cursor: pointer;
 }
 
@@ -186,7 +208,7 @@ button.tool:hover:not(:disabled) {
 }
 
 .tracker-actions .mini:not(.on) .icon {
-  opacity: 0.55;
+  opacity: 0.75;
 }
 
 /* Player zoom: 40px bar centred on the bottom edge, 13px up. */
@@ -217,13 +239,13 @@ button.tool:hover:not(:disabled) {
   cursor: pointer;
 }
 
-/* Grey up to the thumb, white after it. */
+/* The accent up to the thumb, white after it. */
 .zoom-slider::-webkit-slider-runnable-track {
   height: 7px;
   box-sizing: border-box;
   border: 1px solid #20221d;
   border-radius: 10px;
-  background: linear-gradient(to right, #5e5e5e var(--fill, 0%), #ffffff var(--fill, 0%));
+  background: linear-gradient(to right, var(--color-accent) var(--fill, 0%), #ffffff var(--fill, 0%));
 }
 
 .zoom-slider::-moz-range-track {
@@ -231,7 +253,7 @@ button.tool:hover:not(:disabled) {
   box-sizing: border-box;
   border: 1px solid #20221d;
   border-radius: 10px;
-  background: linear-gradient(to right, #5e5e5e var(--fill, 0%), #ffffff var(--fill, 0%));
+  background: linear-gradient(to right, var(--color-accent) var(--fill, 0%), #ffffff var(--fill, 0%));
 }
 
 .zoom-slider::-webkit-slider-thumb {
@@ -278,5 +300,7 @@ button.tool:hover:not(:disabled) {
 
 @media (max-width: 900px) {
   .tracker { width: 220px; }
+  /* No room for the icon next to the title. */
+  .tracker-head h2 .icon { display: none; }
   .zoom-slider { width: 180px; }
 }

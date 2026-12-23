@@ -13,7 +13,7 @@ export function worldmapSearch(): SearchSource {
           id: 'worldmap:' + entry.id,
           kind: 'map',
           label: entry.name,
-          icon: 'language',
+          icon: 'world',
           mapKind: 'worldmap',
           route: '/worldmap',
           open: () => void store.selectMap(entry.id),
@@ -23,7 +23,7 @@ export function worldmapSearch(): SearchSource {
             id: 'worldmap-marker:' + marker.id,
             kind: 'entry',
             label: marker.name,
-            icon: 'location_on',
+            icon: 'position-marker',
             context: entry.name,
             route: '/worldmap',
             open: () => {

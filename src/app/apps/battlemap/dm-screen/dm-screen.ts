@@ -15,6 +15,7 @@ import { AreaEditor } from './area-editor/area-editor';
 import { AreaDraft } from './board/area-draft';
 import { BoardViewport } from './board/board-viewport';
 import { ConfirmService, FileButton } from '@tomasakko/suite-ui-angular';
+import { GameIcon } from '../../../shared/ui/game-icon/game-icon';
 
 /** Toolbar tools; with none chosen, dragging pans the DM's own view. */
 type Tool = 'draw' | 'view';
@@ -23,7 +24,7 @@ const APP_ID = 'battlemap';
 
 @Component({
   selector: 'app-dm-screen',
-  imports: [InitiativePanel, PlayerRoster, AreaEditor, MapUploadDialog, FileButton],
+  imports: [GameIcon, InitiativePanel, PlayerRoster, AreaEditor, MapUploadDialog, FileButton],
   templateUrl: './dm-screen.html',
   styleUrl: './dm-screen.css',
   host: {

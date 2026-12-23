@@ -3,11 +3,12 @@ import { CreatureService } from '../../../shared/creatures/creature.service';
 import { blankStatblock } from '../../../shared/creatures/statblock-view/statblock-edits';
 import { Questionnaire } from '../questionnaire/questionnaire';
 import { CharactersStore } from '../state/characters.store';
+import { GameIcon } from '../../../shared/ui/game-icon/game-icon';
 
 /** Makes a new character: through the questionnaire, or an NPC/enemy statblock. */
 @Component({
   selector: 'app-new-character',
-  imports: [Questionnaire],
+  imports: [GameIcon, Questionnaire],
   templateUrl: './new-character.html',
   styleUrl: './new-character.css',
 })

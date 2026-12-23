@@ -1,8 +1,10 @@
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { SearchResult, SearchService } from './search.service';
+import { GameIcon } from '../../shared/ui/game-icon/game-icon';
 
 /** The header's search field: finds maps and what's on them across the apps. */
 @Component({
+  imports: [GameIcon],
   selector: 'app-search-bar',
   templateUrl: './search-bar.html',
   styleUrl: './search-bar.css',

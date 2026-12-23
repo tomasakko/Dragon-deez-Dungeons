@@ -118,12 +118,16 @@
       @if (trackerOpen()) {
         <section class="tracker" aria-labelledby="tracker-title">
           <header class="tracker-head">
-            <h2 id="tracker-title">{{ trackerView() === 'players' ? 'Saved Players' : 'Initiative Tracker' }}</h2>
+            <h2 id="tracker-title">
+              <app-game-icon [name]="trackerView() === 'players' ? 'three-friends' : 'dice-twenty-faces-twenty'" />
+              {{ trackerView() === 'players' ? 'Saved Players' : 'Initiative Tracker' }}
+            </h2>
             <div class="tracker-actions">
               <button
                 type="button"
                 class="mini"
                 [class.on]="initiativeShared()"
+                [class.shown]="initiativeShared()"
                 [attr.aria-pressed]="initiativeShared()"
                 [attr.aria-label]="initiativeShareLabel()"
                 [attr.title]="initiativeShareLabel()"
@@ -140,7 +144,7 @@
                 [attr.title]="trackerView() === 'players' ? 'Back to the initiative order' : 'Saved players'"
                 (click)="trackerView.set(trackerView() === 'players' ? 'order' : 'players')"
               >
-                <span class="icon" aria-hidden="true">group</span>
+                <app-game-icon name="three-friends" />
               </button>
             </div>
           </header>
@@ -157,6 +161,7 @@
         <button
           type="button"
           class="tool"
+          [class.shown]="shared()"
           [class.off]="!shared()"
           [attr.aria-pressed]="shared()"
           [attr.aria-label]="shareLabel()"
@@ -175,7 +180,7 @@
           title="Initiative tracker"
           (click)="toggleTracker()"
         >
-          <span class="icon" aria-hidden="true">casino</span>
+          <app-game-icon name="dice-twenty-faces-twenty" />
         </button>
         <button
           type="button"
@@ -186,7 +191,7 @@
           title="Draw areas: click to place corners, click the first corner to finish"
           (click)="toggleTool('draw')"
         >
-          <span class="icon" aria-hidden="true">border_color</span>
+          <app-game-icon name="quill-ink" />
         </button>
         <button
           type="button"
@@ -197,7 +202,7 @@
           title="Move the player view: drag on the map or use the arrow keys"
           (click)="toggleTool('view')"
         >
-          <span class="icon" aria-hidden="true">open_with</span>
+          <app-game-icon name="move" />
         </button>
       </div>
     </div>
@@ -205,7 +210,7 @@
     <!-- Player zoom, centred on the bottom edge. -->
     <div class="zoom-bar" role="group" aria-label="Player view">
       <button type="button" class="mini" aria-label="Fit my view" title="Fit my view to the whole map" (click)="fitDmView()">
-        <span class="icon" aria-hidden="true">fit_screen</span>
+        <app-game-icon name="expand" />
       </button>
       <input
         class="zoom-slider"
@@ -220,7 +225,7 @@
         (input)="onZoomSlider($event)"
       />
       <button type="button" class="mini" aria-label="Reset player view" title="Reset the player view" (click)="resetView()">
-        <span class="icon" aria-hidden="true">restart_alt</span>
+        <app-game-icon name="anticlockwise-rotation" />
       </button>
     </div>
 
@@ -232,6 +237,7 @@
         [attr.aria-expanded]="areasOpen()"
         (click)="areasOpen.set(!areasOpen())"
       >
+        <app-game-icon name="quill-ink" />
         <span>Areas</span>
         <span class="ui-drawer-caret" aria-hidden="true"></span>
       </button>

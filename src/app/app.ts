@@ -9,11 +9,13 @@ import { SearchBar } from './suite/search/search-bar';
 import { ProjectMenu } from './suite/shell/project-menu';
 import { TabService } from './suite/tab.service';
 import { ConfirmDialog, ThemeMenu } from '@tomasakko/suite-ui-angular';
+import { GameIcon } from './shared/ui/game-icon/game-icon';
+import type { GameIconName } from './shared/ui/game-icon/game-icon-art';
 
 const collapsedPref = booleanPref('dnd-suite-sidebar-collapsed', false);
 
 @Component({
-  imports: [RouterOutlet, ConfirmDialog, AppNav, HelpDialog, PanelTabs, ProjectMenu, SearchBar, ThemeMenu],
+  imports: [GameIcon, RouterOutlet, ConfirmDialog, AppNav, HelpDialog, PanelTabs, ProjectMenu, SearchBar, ThemeMenu],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -23,7 +25,7 @@ export class App {
   protected readonly panelTabs = inject(PanelTabsService);
   protected readonly collapsed = signal(collapsedPref.read());
   /** Top-right icons from the design. Only Help works so far; uncomment the others once their features exist. */
-  protected readonly userBar = [
+  protected readonly userBar: readonly { icon: GameIconName; label: string }[] = [
     // { icon: 'notifications', label: 'Notifications' },
     { icon: 'help', label: 'Help' },
     // { icon: 'settings', label: 'Settings' },

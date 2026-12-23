@@ -54,7 +54,10 @@
   <app-statblock-entries [title]="section.title" [entries]="s[section.key]" />
 }
 <footer>
-  <button type="button" class="primary" (click)="edit.emit()">Edit stats</button>
+  <button type="button" class="primary" (click)="edit.emit()">
+    <app-game-icon name="quill-ink" />
+    Edit stats
+  </button>
   @if (customised()) {
     <button type="button" (click)="reset.emit()">Reset to standard</button>
   }

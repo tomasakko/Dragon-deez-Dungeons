@@ -99,7 +99,16 @@
   cursor: pointer;
 }
 
-.ui-panel-form button:not(.icon-only):hover:not(:disabled) {
+.ui-panel-form button.primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.ui-panel-form button.danger {
+  color: var(--color-danger);
+}
+
+.ui-panel-form button:not(.icon-only, .primary):hover:not(:disabled) {
   background: #ececec;
 }
 
@@ -138,7 +147,7 @@
 .ui-drawer-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 8px;
   width: 100%;
   height: 32px;
   padding: 0 10px 0 13px;
@@ -146,7 +155,7 @@
   border-radius: var(--radius-tab) var(--radius-tab) 0 0;
   background: var(--color-bg);
   box-shadow: var(--shadow-inset-panel);
-  color: inherit;
+  color: var(--color-accent);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -165,7 +174,13 @@
   outline-offset: -4px;
 }
 
+.ui-drawer-head .icon {
+  width: 18px;
+  height: 18px;
+}
+
 .ui-drawer-caret {
+  margin-left: auto;
   flex: none;
   width: 0;
   height: 0;
@@ -242,19 +257,21 @@
   cursor: pointer;
 }
 
-.ui-page-form button:not(.character):hover:not(:disabled) {
+.ui-page-form button:not(.character, .primary):hover:not(:disabled) {
   background: #ececec;
 }
 
 .ui-page-form button.primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   font-weight: bold;
 }
 
 .ui-page-form button.danger {
-  color: #8a1c1c;
+  color: var(--color-danger);
 }
 
-.ui-page-form button[aria-pressed='true'] {
+.ui-page-form button[aria-pressed='true']:not(.primary) {
   background: var(--color-highlight);
   color: var(--color-text);
 }
@@ -267,4 +284,27 @@
 .ui-page-form :focus-visible {
   outline: 2px solid var(--color-text);
   outline-offset: 1px;
+}
+
+.ui-panel-form button.primary:hover:not(:disabled),
+.ui-page-form button.primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+/* Icon in front of a button's text, as tall as the text. */
+.ui-panel-form button:has(> app-game-icon),
+.ui-page-form button:has(> app-game-icon):not(.character) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ui-panel-form button > app-game-icon {
+  width: 11px;
+  height: 11px;
+}
+
+.ui-page-form button:not(.character) > app-game-icon {
+  width: 16px;
+  height: 16px;
 }

@@ -59,6 +59,9 @@
   />
 }
 <footer>
-  <button type="button" class="primary" (click)="saved.emit()">Save</button>
+  <button type="button" class="primary" (click)="saved.emit()">
+    <app-game-icon name="save" />
+    Save
+  </button>
   <button type="button" (click)="cancelled.emit()">Cancel</button>
 </footer>

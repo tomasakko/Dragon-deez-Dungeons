@@ -39,6 +39,12 @@ export class CombatantRow {
     return max > 0 ? ((this.hp() / max) * 100).toFixed(1) + '%' : '0%';
   }
 
+  /** Colours the slider: healthy above half, then half, then low from a quarter down. */
+  protected hpState(): 'healthy' | 'half' | 'low' {
+    const share = this.hp() / this.maxHp();
+    return share > 0.5 ? 'healthy' : share > 0.25 ? 'half' : 'low';
+  }
+
   protected slideHp(event: Event): void {
     const hp = Number((event.target as HTMLInputElement).value);
     if (!Number.isNaN(hp)) {

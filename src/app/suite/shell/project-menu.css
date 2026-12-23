@@ -100,6 +100,9 @@ summary:focus-visible {
 }
 
 .menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 6px 10px;
   border: 0;
   border-radius: 8px;
@@ -113,6 +116,12 @@ summary:focus-visible {
 .menu button:focus-visible {
   background: var(--color-surface);
   outline: none;
+}
+
+.menu .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--color-accent-alt);
 }
 
 .menu hr {

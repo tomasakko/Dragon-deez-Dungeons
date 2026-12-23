@@ -11,6 +11,8 @@
   gap: 4px;
   padding: 4px 8px 6px 4px;
   border: 1px solid var(--color-bg);
+  /* Red edge for enemies, the second accent for players. */
+  border-left: 5px solid color-mix(in srgb, var(--color-loss) 65%, var(--color-danger));
   border-radius: 4px;
   background: var(--color-field);
   color: var(--color-field-text);
@@ -19,12 +21,13 @@
 }
 
 .card.player {
+  border-left-color: color-mix(in srgb, var(--color-accent-alt) 70%, black);
   padding-bottom: 4px;
 }
 
 /* The creature whose turn it is. */
 .card.active {
-  outline: 2px solid var(--color-text);
+  outline: 2px solid var(--color-accent);
   outline-offset: 0;
   box-shadow: 0 0 0 4px rgb(0 0 0 / 25%);
 }
@@ -55,7 +58,8 @@
 }
 
 .card.active .score {
-  background: var(--color-bg);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .name {
@@ -79,6 +83,10 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
+}
+
+.small-btn.remove {
+  color: var(--color-danger);
 }
 
 .small-btn:hover {
@@ -123,7 +131,7 @@
   font: inherit;
 }
 
-/* 158px HP slider: grey for hit points left, white for damage taken. */
+/* 158px HP slider: coloured for hit points left, white for damage taken. */
 .hp-slider {
   flex: 1;
   min-width: 60px;
@@ -134,12 +142,24 @@
   cursor: pointer;
 }
 
+.hp-slider.healthy {
+  --hp-color: color-mix(in srgb, var(--color-gain) 75%, black);
+}
+
+.hp-slider.half {
+  --hp-color: color-mix(in srgb, var(--color-warning) 75%, black);
+}
+
+.hp-slider.low {
+  --hp-color: color-mix(in srgb, var(--color-loss) 75%, black);
+}
+
 .hp-slider::-webkit-slider-runnable-track {
   height: 6px;
   box-sizing: border-box;
   border: 1px solid #20221d;
   border-radius: 10px;
-  background: linear-gradient(to right, #5e5e5e var(--fill, 0%), #ffffff var(--fill, 0%));
+  background: linear-gradient(to right, var(--hp-color) var(--fill, 0%), #ffffff var(--fill, 0%));
 }
 
 .hp-slider::-moz-range-track {
@@ -147,7 +167,7 @@
   box-sizing: border-box;
   border: 1px solid #20221d;
   border-radius: 10px;
-  background: linear-gradient(to right, #5e5e5e var(--fill, 0%), #ffffff var(--fill, 0%));
+  background: linear-gradient(to right, var(--hp-color) var(--fill, 0%), #ffffff var(--fill, 0%));
 }
 
 .hp-slider::-webkit-slider-thumb {

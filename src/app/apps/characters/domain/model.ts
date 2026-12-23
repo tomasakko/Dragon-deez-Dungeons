@@ -1,4 +1,5 @@
 import type { Statblock } from '../../../shared/creatures/statblock';
+import type { GameIconName } from '../../../shared/ui/game-icon/game-icon-art';
 import type { QuestionnaireResult } from './questionnaire';
 
 /**
@@ -45,6 +46,6 @@ export function characterSummary(character: Character): string {
 }
 
 /** Icon for a character in lists and search results. */
-export function characterIcon(character: Character): string {
-  return character.kind === 'statblock' ? 'skull' : 'person';
+export function characterIcon(character: Character): GameIconName {
+  return character.kind === 'statblock' ? 'dread-skull' : 'character';
 }

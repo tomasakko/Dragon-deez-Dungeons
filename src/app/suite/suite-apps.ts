@@ -1,4 +1,5 @@
 import type { Type } from '@angular/core';
+import type { GameIconName } from '../shared/ui/game-icon/game-icon-art';
 import type { AppStorage } from './app-storage';
 import type { SearchSource } from './search/search-item';
 import type { MapSource } from './shell/panel-tabs.service';
@@ -6,7 +7,7 @@ import type { MapSource } from './shell/panel-tabs.service';
 /** What an app shows on the player screen. Everything is lazy, so the app's code isn't loaded up front. */
 export interface PlayerPresenter {
   /** Shown on the player screen while it switches to this app. */
-  readonly loading: { readonly title: string; readonly subtitle?: string; readonly icon: string };
+  readonly loading: { readonly title: string; readonly subtitle?: string; readonly icon: GameIconName };
   /** The app's player-side component; it reads what to show from the app's own sync mirror. */
   readonly loadScreen: () => Promise<Type<unknown>>;
   /**
@@ -20,8 +21,8 @@ export interface SuiteApp {
   readonly id: string;
   readonly name: string;
   readonly description: string;
-  /** Material Symbols name shown in the sidebar. */
-  readonly icon: string;
+  /** Icon shown in the sidebar. */
+  readonly icon: GameIconName;
   /** Draws the icon solid instead of outlined. */
   readonly iconFilled?: boolean;
   /** Route of the app; undefined while the app is still planned. */
@@ -45,13 +46,13 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     id: 'worldmap',
     name: 'Worldmap',
     description: ' ',
-    icon: 'language',
+    icon: 'world',
     route: '/worldmap',
     loadStorage: () => import('../apps/worldmap/suite/worldmap.storage').then((m) => m.worldmapStorage),
     loadMaps: () => import('../apps/worldmap/suite/worldmap.sidebar').then((m) => m.worldmapMaps),
     loadSearch: () => import('../apps/worldmap/suite/worldmap.search').then((m) => m.worldmapSearch),
     player: {
-      loading: { title: 'Your Dungeon Master is loading the world map', icon: 'language' },
+      loading: { title: 'Your Dungeon Master is loading the world map', icon: 'world' },
       loadScreen: () =>
         import('../apps/worldmap/player-screen/player-screen').then((m) => m.WorldmapPlayerScreen),
       loadHost: () => import('../apps/worldmap/suite/worldmap.presenter').then((m) => m.startWorldmapHost),
@@ -61,7 +62,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     id: 'battlemap',
     name: 'Battlemap',
     description: ' ',
-    icon: 'map',
+    icon: 'treasure-map',
     route: '/battlemap',
     loadStorage: () => import('../apps/battlemap/suite/battlemap.storage').then((m) => m.battlemapStorage),
     loadMaps: () => import('../apps/battlemap/suite/battlemap.sidebar').then((m) => m.battlemapMaps),
@@ -70,7 +71,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
       loading: {
         title: 'Your Dungeon Master is loading the battlemap',
         subtitle: 'Prepare for possible battle!',
-        icon: 'swords',
+        icon: 'crossed-swords',
       },
       loadScreen: () =>
         import('../apps/battlemap/player-screen/player-screen').then((m) => m.BattlemapPlayerScreen),
@@ -81,19 +82,19 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     id: 'storyteller',
     name: 'Storyteller',
     description: ' ',
-    icon: 'stat_0',
+    icon: 'scroll-quill',
   },
   {
     id: 'wiki',
     name: 'Wiki',
     description: ' ',
-    icon: 'book_2',
+    icon: 'spell-book',
   },
   {
     id: 'characters',
     name: 'Characters',
     description: ' ',
-    icon: 'person',
+    icon: 'character',
     route: '/characters',
     loadStorage: () => import('../apps/characters/suite/characters.storage').then((m) => m.charactersStorage),
     loadSearch: () => import('../apps/characters/suite/characters.search').then((m) => m.charactersSearch),

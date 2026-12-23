@@ -3,10 +3,11 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import type { Side } from '../../domain/model';
 import { InitiativeService } from '../../state/initiative.service';
 import { CreatureService } from '../../../../shared/creatures/creature.service';
+import { GameIcon } from '../../../../shared/ui/game-icon/game-icon';
 
 @Component({
   selector: 'app-combatant-form',
-  imports: [ReactiveFormsModule],
+  imports: [GameIcon, ReactiveFormsModule],
   templateUrl: './combatant-form.html',
   styleUrl: './combatant-form.css',
   host: {

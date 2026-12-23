@@ -35,7 +35,9 @@ ul {
 
 .app.active {
   background: var(--color-surface);
-  box-shadow: var(--shadow-inset-pill);
+  box-shadow:
+    var(--shadow-inset-pill),
+    inset 3px 0 0 var(--color-accent);
 }
 
 /* An app with maps opens into a box listing them; the active app's box is filled. */
@@ -67,6 +69,14 @@ button {
     padding var(--nav-ease),
     gap var(--nav-ease),
     background-color var(--nav-ease);
+}
+
+.app-item app-game-icon {
+  color: var(--color-accent-alt);
+}
+
+.app.active .app-item app-game-icon {
+  color: var(--color-accent);
 }
 
 .app:not(.active) .app-item:hover:not(:disabled) {
@@ -207,6 +217,12 @@ button {
   background: currentColor;
 }
 
+.map.current .dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-accent);
+}
+
 .map-label {
   min-width: 0;
   overflow: hidden;
@@ -280,7 +296,7 @@ button:focus-visible {
 }
 
 .collapsed .app.active .app-item {
-  background-color: var(--color-highlight);
+  background-color: var(--color-surface);
 }
 
 @media (prefers-reduced-motion: reduce) {

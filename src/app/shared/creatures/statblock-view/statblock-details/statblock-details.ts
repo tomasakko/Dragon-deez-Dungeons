@@ -3,10 +3,11 @@ import { ABILITIES, MOVEMENTS, abilityModifier } from '../../statblock';
 import type { Movement, Statblock } from '../../statblock';
 import { StatblockEntries } from '../statblock-entries/statblock-entries';
 import type { StatblockSection } from '../statblock-editor/statblock-editor';
+import { GameIcon } from '../../../../shared/ui/game-icon/game-icon';
 
 @Component({
   selector: 'app-statblock-details',
-  imports: [StatblockEntries],
+  imports: [GameIcon, StatblockEntries],
   templateUrl: './statblock-details.html',
   styleUrl: './statblock-details.css',
 })

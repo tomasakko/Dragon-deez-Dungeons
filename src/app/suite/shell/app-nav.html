@@ -16,7 +16,7 @@
           (click)="tabs.open(app)"
         >
           <span class="label">{{ app.name }}</span>
-          <span class="icon" aria-hidden="true">{{ app.icon }}</span>
+          <app-game-icon [name]="app.icon" />
         </button>
 
         @if (hasMaps) {
@@ -67,7 +67,7 @@
                   [disabled]="isLocked"
                   (click)="source.remove(map)"
                 >
-                  <span class="icon" aria-hidden="true">delete</span>
+                  <app-game-icon name="trash-can" />
                 </button>
               </li>
             }

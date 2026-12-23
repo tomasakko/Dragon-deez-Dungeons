@@ -13,6 +13,7 @@
       <button
         type="button"
         class="mp-icon-btn"
+        [class.shown]="m.visible"
         [attr.aria-pressed]="m.visible"
         [attr.aria-label]="visibilityLabel()"
         [title]="visibilityLabel()"
@@ -20,8 +21,8 @@
       >
         <span class="icon" aria-hidden="true">{{ m.visible ? 'visibility' : 'visibility_off' }}</span>
       </button>
-      <button type="button" class="mp-icon-btn" aria-label="Delete marker" title="Delete marker" (click)="remove()">
-        <span class="icon" aria-hidden="true">delete</span>
+      <button type="button" class="mp-icon-btn delete" aria-label="Delete marker" title="Delete marker" (click)="remove()">
+        <app-game-icon name="trash-can" />
       </button>
       <button type="button" class="mp-icon-btn" aria-label="Close" title="Close" (click)="closed.emit()">
         <span class="icon" aria-hidden="true">close</span>

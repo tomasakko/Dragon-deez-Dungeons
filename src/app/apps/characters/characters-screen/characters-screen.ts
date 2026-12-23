@@ -13,11 +13,12 @@ import { StatblockPanel } from '../statblock-panel/statblock-panel';
 import { BuildsStore } from '../state/builds.store';
 import { CharactersStore } from '../state/characters.store';
 import { ConfirmService } from '@tomasakko/suite-ui-angular';
+import { GameIcon } from '../../../shared/ui/game-icon/game-icon';
 
 /** The Characters app: every character on the left, the selected one (or a new one) on the right. */
 @Component({
   selector: 'app-characters-screen',
-  imports: [LevelPicker, NewCharacter, ProfileSummary, RouterLink, SheetView, StatblockPanel],
+  imports: [GameIcon, LevelPicker, NewCharacter, ProfileSummary, RouterLink, SheetView, StatblockPanel],
   templateUrl: './characters-screen.html',
   styleUrl: './characters-screen.css',
 })

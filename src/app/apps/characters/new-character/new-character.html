@@ -4,8 +4,8 @@
   <h2>New character</h2>
 
   <div class="choices">
-    <section class="choice">
-      <span class="icon big" aria-hidden="true">quiz</span>
+    <section class="choice main">
+      <app-game-icon class="big" name="archive-research" />
       <h3>Questionnaire</h3>
       <p>
         Answer a few short questions about who your character is, the life they lived and how they
@@ -16,13 +16,13 @@
 
     <!-- Placeholder until players can build a character themselves. -->
     <section class="choice coming-soon" aria-disabled="true">
-      <span class="icon big" aria-hidden="true">person</span>
+      <app-game-icon class="big" name="character" />
       <h3>Create your own character</h3>
       <p>Coming soon.</p>
     </section>
 
-    <form class="choice" (submit)="$event.preventDefault(); createStatblock()">
-      <span class="icon big" aria-hidden="true">skull</span>
+    <form class="choice enemy" (submit)="$event.preventDefault(); createStatblock()">
+      <app-game-icon class="big" name="dread-skull" />
       <h3>NPC / enemy statblock</h3>
       <p>
         The standard statblock, like in the Monster Manual. Start blank, or copy a creature and

@@ -18,7 +18,7 @@
   border: 1px solid transparent;
   border-radius: 4px;
   background: none;
-  color: var(--color-text);
+  color: var(--color-accent);
   font-size: 16px;
   text-overflow: ellipsis;
 }
@@ -41,6 +41,14 @@
   background: none;
   color: var(--color-text);
   cursor: pointer;
+}
+
+.mp-icon-btn.shown {
+  color: var(--color-gain);
+}
+
+.mp-icon-btn.delete {
+  color: var(--color-loss);
 }
 
 .mp-icon-btn .icon {

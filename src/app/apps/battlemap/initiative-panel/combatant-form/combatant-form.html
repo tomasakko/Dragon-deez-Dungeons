@@ -71,7 +71,10 @@
       <span>NPC/Enemy</span>
     </label>
   </fieldset>
-  <button type="submit" class="add-btn">Add to order</button>
+  <button type="submit" class="add-btn primary">
+    <app-game-icon name="health-normal" />
+    Add to order
+  </button>
 </form>
 @if (creaturesLoading()) {
   <p class="hint" role="status">Loading Monster Manual creatures...</p>

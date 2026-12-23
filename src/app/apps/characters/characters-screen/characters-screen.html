@@ -6,7 +6,7 @@
       [attr.aria-pressed]="!selected() && !missing()"
       (click)="startNew()"
     >
-      <span class="icon" aria-hidden="true">add</span>
+      <app-game-icon name="health-normal" />
       New character
     </button>
 
@@ -33,7 +33,7 @@
             [attr.aria-current]="character.id === selected()?.id ? 'true' : null"
             (click)="select(character)"
           >
-            <span class="icon" aria-hidden="true">{{ icon(character) }}</span>
+            <app-game-icon [class.enemy]="character.kind === 'statblock'" [name]="icon(character)" />
             <span class="text">
               <span class="name">{{ name(character) }}</span>
               <span class="summary">{{ summary(character) }}</span>
@@ -66,11 +66,11 @@
         </div>
         <div class="actions">
           <button type="button" (click)="duplicate(character)">
-            <span class="icon" aria-hidden="true">content_copy</span>
+            <app-game-icon name="files" />
             Duplicate
           </button>
           <button type="button" class="danger" (click)="remove(character)">
-            <span class="icon" aria-hidden="true">delete</span>
+            <app-game-icon name="trash-can" />
             Delete
           </button>
         </div>

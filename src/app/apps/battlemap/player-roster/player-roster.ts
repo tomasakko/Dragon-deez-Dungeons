@@ -3,11 +3,12 @@ import { FormsModule } from '@angular/forms';
 import type { PlayerPreset } from '../domain/model';
 import { InitiativeService } from '../state/initiative.service';
 import { PlayerRosterService } from '../state/player-roster.service';
+import { GameIcon } from '../../../shared/ui/game-icon/game-icon';
 
 @Component({
   host: { class: 'ui-panel-form' },
   selector: 'app-player-roster',
-  imports: [FormsModule],
+  imports: [GameIcon, FormsModule],
   templateUrl: './player-roster.html',
   styleUrl: './player-roster.css',
 })

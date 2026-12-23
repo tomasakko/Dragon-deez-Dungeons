@@ -5,10 +5,11 @@ import { StatblockCard } from '../statblock-card/statblock-card';
 import { CombatantForm } from './combatant-form/combatant-form';
 import { CombatantRow } from './combatant-row/combatant-row';
 import { ConfirmService } from '@tomasakko/suite-ui-angular';
+import { GameIcon } from '../../../shared/ui/game-icon/game-icon';
 
 @Component({
   selector: 'app-initiative-panel',
-  imports: [StatblockCard, CombatantForm, CombatantRow],
+  imports: [GameIcon, StatblockCard, CombatantForm, CombatantRow],
   templateUrl: './initiative-panel.html',
   styleUrl: './initiative-panel.css',
 })

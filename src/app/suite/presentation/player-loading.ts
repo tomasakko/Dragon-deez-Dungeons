@@ -1,17 +1,20 @@
 import { Component, input } from '@angular/core';
+import type { GameIconName } from '../../shared/ui/game-icon/game-icon-art';
+import { GameIcon } from '../../shared/ui/game-icon/game-icon';
 /** What the loading screen says while the player screen switches apps. */
 export interface PlayerLoading {
   readonly title: string;
   readonly subtitle?: string;
-  readonly icon: string;
+  readonly icon: GameIconName;
 }
 
 /** Covers the player screen while it switches to another app. */
 @Component({
+  imports: [GameIcon],
   selector: 'app-player-loading',
   template: `
     <div class="loading" role="status" aria-live="assertive">
-      <span class="icon" aria-hidden="true">{{ loading().icon }}</span>
+      <app-game-icon [name]="loading().icon" />
       <p class="title">{{ loading().title }}<span class="dots" aria-hidden="true"></span></p>
       @if (loading().subtitle; as subtitle) {
         <p class="subtitle">{{ subtitle }}</p>
@@ -37,7 +40,7 @@ export interface PlayerLoading {
     .icon {
       width: 64px;
       height: 64px;
-      font-size: 64px;
+      color: var(--color-accent);
       animation: pulse 1.6s ease-in-out infinite;
     }
 

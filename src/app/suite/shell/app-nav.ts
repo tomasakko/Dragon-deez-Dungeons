@@ -5,6 +5,7 @@ import { SUITE_APPS, SuiteApp } from '../suite-apps';
 import { TabService } from '../tab.service';
 import { MapSource, PanelTab, PanelTabsService } from './panel-tabs.service';
 import { SuiteMapsService } from './suite-maps.service';
+import { GameIcon } from '../../shared/ui/game-icon/game-icon';
 
 const foldedPref = localPref<string[]>('dnd-suite-folded-map-lists', [], {
   parse: (raw) => {
@@ -15,6 +16,7 @@ const foldedPref = localPref<string[]>('dnd-suite-folded-map-lists', [], {
 
 /** Sidebar list of the suite's apps, each listing its maps once it has some. */
 @Component({
+  imports: [GameIcon],
   selector: 'app-nav',
   templateUrl: './app-nav.html',
   styleUrl: './app-nav.css',

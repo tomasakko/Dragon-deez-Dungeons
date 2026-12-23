@@ -28,6 +28,11 @@
   gap: 6px;
 }
 
+.new .icon {
+  width: 16px;
+  height: 16px;
+}
+
 .builds-link {
   color: inherit;
   font-size: 13px;
@@ -70,6 +75,19 @@
 
   &.current {
     background: var(--color-highlight);
+  }
+
+  /* Players in the second accent, NPCs and enemies in red. */
+  .icon {
+    color: var(--color-accent-alt);
+  }
+
+  .icon.enemy {
+    color: var(--color-loss);
+  }
+
+  &.current .icon {
+    color: inherit;
   }
 
   .text {
@@ -129,7 +147,6 @@
   .actions .icon {
     width: 18px;
     height: 18px;
-    font-size: 18px;
   }
 }
 

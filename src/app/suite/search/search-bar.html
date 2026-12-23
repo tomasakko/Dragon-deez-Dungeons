@@ -1,5 +1,5 @@
 <div class="search">
-  <span class="icon" aria-hidden="true">search</span>
+  <app-game-icon name="magnifying-glass" />
   <input
     #input
     type="search"
@@ -35,7 +35,7 @@
         (mouseenter)="activeIndex.set(i)"
         (click)="pick(result)"
       >
-        <span class="icon" aria-hidden="true">{{ result.item.icon }}</span>
+        <app-game-icon [name]="result.item.icon" />
         <span class="label">{{ result.item.label }}</span>
         @if (result.context) {
           <span class="context">– {{ result.context }}</span>
