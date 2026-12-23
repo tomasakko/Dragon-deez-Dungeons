@@ -9,13 +9,15 @@ import {
   viewChild,
 } from '@angular/core';
 import { followAnswers } from '../domain/questionnaire';
+import { hasSheet } from '../domain/sheet/sheet';
+import { LevelPicker } from '../level-picker/level-picker';
 import { ProfileSummary } from '../profile-summary/profile-summary';
 import { CharactersStore } from '../state/characters.store';
 
 /** Asks one question at a time, then shows the character the answers lead to before saving it. */
 @Component({
   selector: 'app-questionnaire',
-  imports: [ProfileSummary],
+  imports: [LevelPicker, ProfileSummary],
   templateUrl: './questionnaire.html',
   styleUrl: './questionnaire.css',
 })
@@ -37,6 +39,8 @@ export class Questionnaire {
     const next = this.next();
     return 'result' in next ? next.result : null;
   });
+  protected readonly picksLevel = computed(() => hasSheet(this.result()?.build ?? ''));
+  protected readonly level = signal(1);
   protected readonly typed = signal('');
 
   private readonly focusTarget = viewChild<ElementRef<HTMLElement>>('focusTarget');
@@ -78,7 +82,7 @@ export class Questionnaire {
   protected save(): void {
     const result = this.result();
     if (result) {
-      this.created.emit(this.store.createFromQuestionnaire(result));
+      this.created.emit(this.store.createFromQuestionnaire(result, this.level()));
     }
   }
 }

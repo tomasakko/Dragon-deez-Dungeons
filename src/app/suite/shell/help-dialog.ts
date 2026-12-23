@@ -1,7 +1,7 @@
 import { Component, output } from '@angular/core';
 import { ModalDialog } from '@tomasakko/suite-ui-angular';
 
-/** Opened from the help icon in the top right. For now it only credits the icon set. */
+/** Opened from the help icon in the top right. For now it only credits the icons and the free D&D rules. */
 @Component({
   selector: 'app-help-dialog',
   imports: [ModalDialog],
@@ -23,6 +23,20 @@ import { ModalDialog } from '@tomasakko/suite-ui-angular';
             >CC BY 3.0</a
           >.
         </p>
+        <p>
+          This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by
+          Wizards of the Coast LLC, available at
+          <a href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener"
+            >https://www.dndbeyond.com/srd</a
+          >. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International
+          License, available at
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/legalcode"
+            target="_blank"
+            rel="noopener"
+            >https://creativecommons.org/licenses/by/4.0/legalcode</a
+          >.
+        </p>
       </section>
     </suite-modal-dialog>
   `,
@@ -34,7 +48,7 @@ import { ModalDialog } from '@tomasakko/suite-ui-angular';
     }
 
     p {
-      margin: 0;
+      margin: 0 0 8px;
     }
 
     a {

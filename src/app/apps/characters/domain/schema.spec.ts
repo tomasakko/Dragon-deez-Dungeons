@@ -1,6 +1,6 @@
 import { fromSaved, toEnvelope } from '../../../shared/storage/persisted-state';
 import { blankStatblock } from '../../../shared/creatures/statblock-view/statblock-edits';
-import type { CharactersState, StatblockCharacter } from './model';
+import type { CharactersState, QuestionnaireCharacter, StatblockCharacter } from './model';
 import { CHARACTERS_SCHEMA } from './schema';
 
 const state: CharactersState = {
@@ -21,6 +21,7 @@ const state: CharactersState = {
         build: 'Thief Rogue',
         answers: [{ question: 'What was your life like?', answer: 'In the shadows' }],
       },
+      level: 5,
     },
   ],
 };
@@ -34,6 +35,19 @@ describe('characters saved data', () => {
     const characters = state.characters.filter((c) => c.kind === 'statblock');
     const saved = { schema: 'characters', version: 1, savedAt: 0, data: { characters } };
     expect(fromSaved(CHARACTERS_SCHEMA, saved)).toEqual({ characters });
+  });
+
+  it('starts questionnaire characters saved by version 2 at level 1', () => {
+    const { level: _, ...character } = state.characters[2] as QuestionnaireCharacter;
+    const saved = {
+      schema: 'characters',
+      version: 2,
+      savedAt: 0,
+      data: { characters: [character] },
+    };
+    expect(fromSaved(CHARACTERS_SCHEMA, saved)).toEqual({
+      characters: [{ ...character, level: 1 }],
+    });
   });
 
   it('fills in missing statblock fields', () => {

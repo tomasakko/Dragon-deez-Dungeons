@@ -3,8 +3,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
 import { Character, characterIcon, characterName, characterSummary } from '../domain/model';
+import { characterSheet } from '../domain/sheet/sheet';
+import { LevelPicker } from '../level-picker/level-picker';
 import { NewCharacter } from '../new-character/new-character';
 import { ProfileSummary } from '../profile-summary/profile-summary';
+import { SheetView } from '../sheet-view/sheet-view';
 import { StatblockPanel } from '../statblock-panel/statblock-panel';
 import { CharactersStore } from '../state/characters.store';
 import { ConfirmService } from '@tomasakko/suite-ui-angular';
@@ -12,7 +15,7 @@ import { ConfirmService } from '@tomasakko/suite-ui-angular';
 /** The Characters app: every character on the left, the selected one (or a new one) on the right. */
 @Component({
   selector: 'app-characters-screen',
-  imports: [NewCharacter, ProfileSummary, StatblockPanel],
+  imports: [LevelPicker, NewCharacter, ProfileSummary, SheetView, StatblockPanel],
   templateUrl: './characters-screen.html',
   styleUrl: './characters-screen.css',
 })
@@ -28,6 +31,13 @@ export class CharactersScreen {
     },
   );
   protected readonly selected = computed(() => this.store.find(this.selectedId()) ?? null);
+  /** Null for statblocks, and for class builds that have no sheet yet. */
+  protected readonly sheet = computed(() => {
+    const character = this.selected();
+    return character?.kind === 'questionnaire'
+      ? characterSheet(character.profile, character.level)
+      : null;
+  });
   /** A link to a character that no longer exists (deleted, or another project loaded). */
   protected readonly missing = computed(() => !!this.selectedId() && !this.selected());
   /** The statblock that was just made opens in edit mode. */
@@ -58,6 +68,10 @@ export class CharactersScreen {
   protected created(id: string): void {
     this.query.set('');
     void this.router.navigate(['/characters', id]).then(() => this.justCreated.set(id));
+  }
+
+  protected setLevel(character: Character, level: number): void {
+    this.store.setLevel(character.id, level);
   }
 
   protected duplicate(character: Character): void {

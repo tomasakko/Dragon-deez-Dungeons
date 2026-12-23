@@ -77,6 +77,10 @@
           [startEditing]="justCreated() === character.id"
         />
       } @else {
+        @if (sheet(); as s) {
+          <app-level-picker [level]="character.level" (levelChange)="setLevel(character, $event)" />
+          <app-sheet-view [sheet]="s" />
+        }
         <app-profile-summary [profile]="character.profile" />
       }
     } @else {

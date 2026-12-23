@@ -3,16 +3,19 @@ import type { Ability, Movement, StatEntry, Statblock } from '../../../shared/cr
 import type { Schema } from '../../../shared/storage/persisted-state';
 import type { Character, CharactersState } from './model';
 import type { Answer, QuestionnaireResult } from './questionnaire';
+import { MAX_LEVEL } from './sheet/rules';
 
 /**
  * Saved Characters data.
  * - Version 1: a list of NPC/enemy statblocks.
- * - Version 2: `CharactersState`, which can also hold characters made with the questionnaire.
+ * - Version 2: can also hold characters made with the questionnaire.
+ * - Version 3: `CharactersState`; questionnaire characters have a level.
  */
 export const CHARACTERS_SCHEMA: Schema<CharactersState> = {
   name: 'characters',
-  version: 2,
-  // Version 1 characters are still valid as they are; version 2 only added a kind.
+  version: 3,
+  // Older characters are still valid as they are: version 2 only added a kind, and version 3 a level,
+  // which `validateCharacter` starts at 1.
   migrate: (data) => data,
   validate: validateState,
 };
@@ -34,13 +37,18 @@ function validateState(saved: unknown): CharactersState {
 /** Characters of a kind this version doesn't know are left out. */
 function validateCharacter(saved: unknown): Character | null {
   const data = saved as Partial<
-    Record<'id' | 'kind' | 'statblock' | 'baseCreature' | 'profile', unknown>
+    Record<'id' | 'kind' | 'statblock' | 'baseCreature' | 'profile' | 'level', unknown>
   > | null;
   if (!data || typeof data !== 'object' || typeof data.id !== 'string' || !data.id) {
     throw new Error('Invalid character data');
   }
   if (data.kind === 'questionnaire') {
-    return { id: data.id, kind: 'questionnaire', profile: validateProfile(data.profile) };
+    return {
+      id: data.id,
+      kind: 'questionnaire',
+      profile: validateProfile(data.profile),
+      level: validateLevel(data.level),
+    };
   }
   if (data.kind !== 'statblock') {
     return null;
@@ -51,6 +59,10 @@ function validateCharacter(saved: unknown): Character | null {
     statblock: validateStatblock(data.statblock),
     ...(typeof data.baseCreature === 'string' ? { baseCreature: data.baseCreature } : {}),
   };
+}
+
+function validateLevel(saved: unknown): number {
+  return Math.min(Math.max(Math.trunc(number(saved, 1)), 1), MAX_LEVEL);
 }
 
 function validateProfile(saved: unknown): QuestionnaireResult {
