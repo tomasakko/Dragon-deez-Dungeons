@@ -54,6 +54,19 @@ export class CharactersStore {
     });
   }
 
+  /** Copies a character, e.g. a second bandit, and returns the copy's id. */
+  duplicate(id: string): string | null {
+    const original = this.find(id);
+    if (!original) {
+      return null;
+    }
+    const copy = structuredClone(original);
+    copy.id = newId();
+    copy.statblock.name = `${characterName(original)} (copy)`;
+    this.commit({ characters: [...this.state().characters, copy] });
+    return copy.id;
+  }
+
   remove(id: string): void {
     this.commit({ characters: this.state().characters.filter((c) => c.id !== id) });
   }

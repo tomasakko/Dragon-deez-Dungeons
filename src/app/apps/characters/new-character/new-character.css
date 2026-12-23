@@ -13,7 +13,7 @@ h2 {
 
 .choices {
   display: grid;
-  grid-template-columns: minmax(280px, 32rem);
+  grid-template-columns: repeat(2, minmax(280px, 32rem));
   gap: 18px;
 }
 
@@ -56,4 +56,10 @@ h2 {
 
 .error {
   color: #ffd0d0;
+}
+
+.coming-soon {
+  opacity: 0.45;
+  cursor: not-allowed;
+  user-select: none;
 }

@@ -1,6 +1,13 @@
 <h2>New character</h2>
 
 <div class="choices">
+  <!-- Placeholder until the character sheet is designed. -->
+  <section class="choice coming-soon" aria-disabled="true">
+    <span class="icon big" aria-hidden="true">person</span>
+    <h3>Character sheet</h3>
+    <p>Coming soon.</p>
+  </section>
+
   <form class="choice" (submit)="$event.preventDefault(); createStatblock()">
     <span class="icon big" aria-hidden="true">skull</span>
     <h3>NPC / enemy statblock</h3>

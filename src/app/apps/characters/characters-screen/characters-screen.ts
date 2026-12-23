@@ -58,6 +58,13 @@ export class CharactersScreen {
     void this.router.navigate(['/characters', id]).then(() => this.justCreated.set(id));
   }
 
+  protected duplicate(character: Character): void {
+    const id = this.store.duplicate(character.id);
+    if (id) {
+      this.select({ ...character, id });
+    }
+  }
+
   protected async remove(character: Character): Promise<void> {
     if (
       await this.confirm.ask(`Delete ${characterName(character)}? This can't be undone.`, 'Delete')
