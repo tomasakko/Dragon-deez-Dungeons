@@ -1,44 +1,22 @@
 @let s = sheet();
+@let items = s.content.items;
 <div class="sheet">
-  <h3>Level {{ s.level }} {{ s.className }}{{ s.subclass ? ', ' + s.subclass : '' }}</h3>
+  <h3>
+    Level {{ s.level }} {{ s.build
+    }}{{ s.content.fields.subclass ? ', ' + s.content.fields.subclass : '' }}
+  </h3>
 
   <dl class="facts">
-    <div>
-      <dt>Armor Class</dt>
-      <dd>{{ s.armorClass }} ({{ s.armorNote }})</dd>
-    </div>
-    <div>
-      <dt>Hit Points</dt>
-      <dd>{{ s.hitPoints }} ({{ s.hitDice }})</dd>
-    </div>
-    <div>
-      <dt>Speed</dt>
-      <dd>{{ s.speed }} ft.</dd>
-    </div>
-    <div>
-      <dt>Initiative</dt>
-      <dd>{{ signed(s.initiative) }}</dd>
-    </div>
-    <div>
-      <dt>Proficiency Bonus</dt>
-      <dd>{{ signed(s.proficiencyBonus) }}</dd>
-    </div>
-    <div>
-      <dt>Passive Perception</dt>
-      <dd>{{ s.passivePerception }}</dd>
-    </div>
-    <div>
-      <dt>Darkvision</dt>
-      <dd>{{ s.darkvision ? s.darkvision + ' ft.' : 'None' }}</dd>
-    </div>
-    <div>
-      <dt>Size</dt>
-      <dd>{{ s.size }}</dd>
-    </div>
-    @for (resource of s.resources; track resource.label) {
+    @for (fact of facts; track fact.key) {
       <div>
-        <dt>{{ resource.label }}</dt>
-        <dd>{{ resource.value }}</dd>
+        <dt>{{ fact.label }}</dt>
+        <dd>{{ field(fact.key) || '-' }}</dd>
+      </div>
+    }
+    @for (resource of items.resources; track resource.id) {
+      <div>
+        <dt>{{ resource.values['name'] }}</dt>
+        <dd>{{ resource.values['value'] }}</dd>
       </div>
     }
   </dl>
@@ -56,77 +34,85 @@
       </tr>
     </thead>
     <tbody>
-      @for (ability of s.abilities; track ability.name) {
+      @for (ability of abilities; track ability.name) {
         <tr>
           <th scope="row">{{ ability.name }}</th>
-          <td>{{ ability.score }}</td>
-          <td>{{ signed(ability.modifier) }}</td>
-          <td>{{ signed(ability.save) }}{{ ability.saveProficient ? ' (proficient)' : '' }}</td>
+          <td>{{ field(ability.score) || '-' }}</td>
+          <td>{{ field(ability.modifier) || '-' }}</td>
+          <td>
+            {{ field(ability.save) || '-' }}{{ field(ability.proficient) ? ' (proficient)' : '' }}
+          </td>
         </tr>
       }
     </tbody>
   </table>
 
-  <table>
-    <caption>
-      Attacks
-    </caption>
-    <thead>
-      <tr>
-        <th scope="col">Weapon</th>
-        <th scope="col">To hit</th>
-        <th scope="col">Damage</th>
-        <th scope="col">Properties</th>
-        <th scope="col">Mastery</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (attack of s.attacks; track attack.name) {
+  @if (items.attacks.length > 0) {
+    <table>
+      <caption>
+        Attacks
+      </caption>
+      <thead>
         <tr>
-          <th scope="row">{{ attack.name }}</th>
-          <td>{{ signed(attack.toHit) }}</td>
-          <td>{{ attack.damage }} ({{ attack.note }})</td>
-          <td>{{ attack.properties }}</td>
-          <td>{{ attack.mastery }}</td>
+          @for (column of attackColumns; track column.key) {
+            <th scope="col">{{ column.label }}</th>
+          }
         </tr>
-      }
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        @for (attack of items.attacks; track attack.id) {
+          <tr>
+            @for (column of attackColumns; track column.key) {
+              <td>{{ attack.values[column.key] }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
 
   <h4>Skills</h4>
   <ul class="skills">
-    @for (skill of s.skills; track skill.name) {
-      <li [class.proficient]="skill.proficient">
-        {{ skill.name }} {{ signed(skill.bonus) }}{{ skill.proficient ? ' (proficient)' : '' }}
+    @for (skill of skills; track skill.name) {
+      <li [class.proficient]="field(skill.proficient)">
+        {{ skill.name }} {{ field(skill.bonus) || '-'
+        }}{{ field(skill.proficient) ? ' (proficient)' : '' }}
       </li>
     }
   </ul>
 
   <h4>Proficiencies</h4>
   <dl class="lines">
-    @for (item of s.proficiencies; track item.label) {
+    @for (item of proficiencies; track item.key) {
       <div>
         <dt>{{ item.label }}</dt>
-        <dd>{{ item.value }}</dd>
+        <dd>{{ field(item.key) || '-' }}</dd>
       </div>
     }
   </dl>
 
-  @for (section of s.sections; track section.title) {
-    <h4>{{ section.title }}</h4>
-    @for (feature of section.features; track $index) {
-      <section class="feature">
-        <h5>
-          {{ feature.name }}
-          @if (feature.level > 1) {
-            <span class="level">level {{ feature.level }}</span>
-          }
-        </h5>
-        <p>{{ feature.text }}</p>
-      </section>
+  @for (list of textLists; track list.key) {
+    @if (items[list.key].length > 0) {
+      <h4>{{ list.title }}</h4>
+      @for (item of items[list.key]; track item.id) {
+        <section class="feature">
+          <h5>{{ item.values['name'] }}</h5>
+          <p>{{ item.values['text'] }}</p>
+        </section>
+      }
     }
   }
 
   <h4>Equipment</h4>
-  <p>{{ s.equipment.join(', ') }}, {{ s.gold }} GP</p>
+  <p class="equipment">{{ field('equipment') || '-' }}</p>
+
+  @for (addition of s.additions; track addition.title) {
+    <h4>{{ addition.title }}</h4>
+    @for (entry of addition.entries; track entry.name) {
+      <section class="feature">
+        <h5>{{ entry.name }}</h5>
+        <p>{{ entry.text }}</p>
+      </section>
+    }
+  }
 </div>

@@ -10,6 +10,10 @@
       New character
     </button>
 
+    @if (canFillInBuilds) {
+      <a class="builds-link" routerLink="/characters/builds">Fill in builds</a>
+    }
+
     <input
       type="search"
       class="search"
@@ -78,7 +82,11 @@
         />
       } @else {
         @if (sheet(); as s) {
-          <app-level-picker [level]="character.level" (levelChange)="setLevel(character, $event)" />
+          <app-level-picker
+            [levels]="levels()"
+            [level]="s.level"
+            (levelChange)="setLevel(character, $event)"
+          />
           <app-sheet-view [sheet]="s" />
         }
         <app-profile-summary [profile]="character.profile" />

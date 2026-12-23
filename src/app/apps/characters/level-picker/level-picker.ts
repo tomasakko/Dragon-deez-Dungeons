@@ -1,14 +1,13 @@
-import { Component, model } from '@angular/core';
-import { MAX_LEVEL } from '../domain/sheet/rules';
+import { Component, input, model } from '@angular/core';
 
-/** Picks the character level a sheet is shown for. */
+/** Picks the character level a sheet is shown or filled in for. */
 @Component({
   selector: 'app-level-picker',
   template: `
     <label>
       Level
       <select (change)="pick($event)">
-        @for (option of levels; track option) {
+        @for (option of levels(); track option) {
           <option [value]="option" [selected]="option === level()">{{ option }}</option>
         }
       </select>
@@ -28,7 +27,8 @@ import { MAX_LEVEL } from '../domain/sheet/rules';
 export class LevelPicker {
   readonly level = model.required<number>();
 
-  protected readonly levels = Array.from({ length: MAX_LEVEL }, (_, index) => index + 1);
+  /** The levels to choose from. */
+  readonly levels = input.required<readonly number[]>();
 
   protected pick(event: Event): void {
     this.level.set(Number((event.target as HTMLSelectElement).value));

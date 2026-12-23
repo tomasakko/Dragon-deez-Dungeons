@@ -40,12 +40,6 @@ h5 {
   font-size: 14px;
 }
 
-.level {
-  font-size: 12px;
-  font-weight: normal;
-  opacity: 0.8;
-}
-
 .facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -95,8 +89,9 @@ td {
 
 .feature {
   margin-bottom: 10px;
+}
 
-  p {
-    white-space: pre-line;
-  }
+.feature p,
+.equipment {
+  white-space: pre-line;
 }

@@ -1,5 +1,6 @@
-import { inject } from '@angular/core';
+import { inject, isDevMode } from '@angular/core';
 import { Routes, UrlMatchResult, UrlSegment } from '@angular/router';
+import { BuildsStore } from './state/builds.store';
 import { CharactersStore } from './state/characters.store';
 
 /**
@@ -15,9 +16,19 @@ function listOrCharacter(segments: UrlSegment[]): UrlMatchResult | null {
 
 export const CHARACTERS_ROUTES: Routes = [
   {
+    path: 'builds',
+    title: 'Fill in builds',
+    canMatch: [() => isDevMode()],
+    resolve: { buildsReady: () => inject(BuildsStore).ensureLoaded() },
+    loadComponent: () => import('./builds-screen/builds-screen').then((m) => m.BuildsScreen),
+  },
+  {
     matcher: listOrCharacter,
     title: 'Characters',
-    resolve: { charactersReady: () => inject(CharactersStore).ensureRestored() },
+    resolve: {
+      charactersReady: () => inject(CharactersStore).ensureRestored(),
+      buildsReady: () => inject(BuildsStore).ensureLoaded(),
+    },
     loadComponent: () =>
       import('./characters-screen/characters-screen').then((m) => m.CharactersScreen),
   },

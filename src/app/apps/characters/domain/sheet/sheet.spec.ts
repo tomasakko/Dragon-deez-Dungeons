@@ -1,138 +1,111 @@
+import { fromSaved, toEnvelope } from '../../../../shared/storage/persisted-state';
+import { BUILD_NAMES, followAnswers } from '../questionnaire';
 import type { QuestionnaireResult } from '../questionnaire';
-import { BACKGROUNDS } from './backgrounds';
-import { MAX_LEVEL } from './rules';
-import { characterSheet, hasSheet } from './sheet';
-import type { CharacterSheet } from './sheet';
+import { MAX_LEVEL, buildEdits, contentAt, finishedLevels, levelToShow } from './build-levels';
+import type { BuildLevels } from './build-levels';
+import { BUILDS_SCHEMA } from './builds-schema';
+import { characterSheet } from './sheet';
 
-/** Every species with every answer to its follow-up question. */
-const SPECIES: [string, string][] = [
-  ...['Heavenly Wings', 'Inner Radiance', 'Necrotic Shroud'].map((l) => ['Aasimar', l]),
-  ...['Black - Acid', 'Gold - Fire'].map((l) => ['Dragonborn', l]),
-  ['Dwarf', ''],
-  ...['Drow', 'High Elf', 'Wood Elf'].map((l) => ['Elf', l]),
-  ...['Rock Gnome', 'Forest Gnome'].map((l) => ['Gnome', l]),
-  ...['Cloud', 'Fire', 'Frost', 'Hill', 'Stone', 'Storm'].map((g) => ['Goliath', `${g} Giant`]),
-  ['Halfling', ''],
-  ['Human', ''],
-  ['Orc', ''],
-  ...['Abyssal', 'Chthonic', 'Infernal'].map((l) => ['Tiefling', l]),
-] as [string, string][];
+const { field, finished, addItem, itemValue, removeItem } = buildEdits;
 
-function sheet(level: number, changes: Partial<QuestionnaireResult> = {}): CharacterSheet {
-  const profile: QuestionnaireResult = {
-    name: 'Brakka',
-    gender: 'Female',
-    species: 'Orc',
-    lineage: '',
-    age: '30',
-    alignment: 'Neutral',
-    background: 'Soldier',
-    build: 'Tank Barbarian',
-    answers: [],
-    ...changes,
-  };
-  return characterSheet(profile, level)!;
+/** Level 1: 15 Hit Points and a Longsword. Level 3: 35 Hit Points. */
+function filledIn(): BuildLevels {
+  let levels = field({}, 1, 'hitPoints', '15');
+  levels = addItem(levels, 1, 'attacks', 'sword');
+  levels = itemValue(levels, 1, 'attacks', 'sword', 'name', 'Longsword');
+  return field(levels, 3, 'hitPoints', '35');
+}
+const attacks = (levels: BuildLevels, level: number) =>
+  contentAt(levels, level).items.attacks.map((item) => item.values['name']);
+const hitPoints = (levels: BuildLevels, level: number) => contentAt(levels, level).fields.hitPoints;
+
+describe('build levels', () => {
+  it('carries a level on until a later level changes it', () => {
+    const levels = filledIn();
+    expect([1, 2, 3, 20].map((level) => hitPoints(levels, level))).toEqual([
+      '15',
+      '15',
+      '35',
+      '35',
+    ]);
+    expect(attacks(levels, 20)).toEqual(['Longsword']);
+  });
+
+  it('passes a correction on to the later levels that did not change it', () => {
+    const levels = field(filledIn(), 1, 'hitPoints', '16');
+    expect([1, 2, 3].map((level) => hitPoints(levels, level))).toEqual(['16', '16', '35']);
+  });
+
+  it('can clear a value from a level on', () => {
+    const levels = field(filledIn(), 2, 'hitPoints', '');
+    expect([1, 2, 3].map((level) => hitPoints(levels, level))).toEqual(['15', '', '35']);
+  });
+
+  it('stores nothing for a value that is typed back to the level before', () => {
+    const levels = field(field(filledIn(), 2, 'hitPoints', '20'), 2, 'hitPoints', '15');
+    expect(levels[2]?.fields).toEqual({});
+  });
+
+  it('changes a line from a level on, and keeps its place', () => {
+    let levels = addItem(filledIn(), 1, 'attacks', 'axe');
+    levels = itemValue(levels, 1, 'attacks', 'axe', 'name', 'Handaxe');
+    levels = itemValue(levels, 5, 'attacks', 'sword', 'name', 'Longsword +1');
+    expect(attacks(levels, 4)).toEqual(['Longsword', 'Handaxe']);
+    expect(attacks(levels, 5)).toEqual(['Longsword +1', 'Handaxe']);
+  });
+
+  it('removes a line from a level on, also where a later level had changed it', () => {
+    let levels = itemValue(filledIn(), 5, 'attacks', 'sword', 'name', 'Longsword +1');
+    levels = removeItem(levels, 3, 'attacks', 'sword');
+    expect([2, 3, 5].map((level) => attacks(levels, level))).toEqual([['Longsword'], [], []]);
+  });
+
+  it('only offers finished levels', () => {
+    const levels = finished(finished(filledIn(), 1, true), 3, true);
+    expect(finishedLevels(levels)).toEqual([1, 3]);
+    expect(finishedLevels(undefined)).toEqual([]);
+    expect(levelToShow([1, 3], 2)).toBe(1);
+    expect(levelToShow([3, 5], 1)).toBe(3);
+    expect(levelToShow([], 1)).toBeNull();
+  });
+
+  it('reads back a saved or downloaded file', () => {
+    const builds = {
+      'Tank Barbarian': finished(removeItem(filledIn(), 4, 'attacks', 'sword'), 1, true),
+    };
+    const file: unknown = JSON.parse(JSON.stringify(toEnvelope(BUILDS_SCHEMA, builds)));
+    expect(fromSaved(BUILDS_SCHEMA, file)).toEqual(builds);
+  });
+});
+
+/** Every way through the questions about the character and their life, up to the class build. */
+function everyProfile(given: string[]): QuestionnaireResult[] {
+  const next = followAnswers(given);
+  if ('result' in next) {
+    return [next.result];
+  }
+  const { text, options } = next.step.question;
+  const answers = options?.map((o) => o.text) ?? ['5'];
+  const first = ['Gender', 'Alignment'].includes(text) || given.length > 9;
+  return (first ? answers.slice(0, 1) : answers).flatMap((a) => everyProfile([...given, a]));
 }
 
-const scores = (s: CharacterSheet) => s.abilities.map((a) => a.score);
-const proficient = (s: CharacterSheet) => s.skills.filter((k) => k.proficient).map((k) => k.name);
-const features = (s: CharacterSheet) => s.sections.flatMap((x) => x.features.map((f) => f.name));
-
 describe('character sheet', () => {
-  it('has no sheet for a build that is not written yet', () => {
-    expect(hasSheet('Tank Barbarian')).toBe(true);
-    expect(hasSheet('Thief Rogue')).toBe(false);
+  it('knows all 40 builds', () => {
+    expect(BUILD_NAMES).toHaveLength(40);
+    expect(BUILD_NAMES[0]).toBe('Offensive Barbarian');
   });
 
-  it('works out a level 1 Tank Barbarian', () => {
-    const s = sheet(1);
-    expect(scores(s)).toEqual([17, 14, 16, 8, 10, 8]);
-    expect(s).toMatchObject({
-      subclass: null,
-      proficiencyBonus: 2,
-      armorClass: 17,
-      hitPoints: 15,
-      hitDice: '1d12',
-      speed: 30,
-      initiative: 2,
-    });
-    expect(s.attacks.map((a) => [a.name, a.toHit, a.damage])).toEqual([
-      ['Longsword', 5, '1d8 + 3 Slashing'],
-      ['Handaxe', 5, '1d6 + 3 Slashing'],
-    ]);
-    expect(proficient(s)).toEqual(['Athletics', 'Intimidation', 'Perception', 'Survival']);
-  });
-
-  it('works out a level 20 Tank Barbarian', () => {
-    const s = sheet(20);
-    expect(scores(s)).toEqual([25, 14, 24, 8, 10, 8]);
-    expect(s).toMatchObject({
-      subclass: 'Path of the Wild Heart',
-      proficiencyBonus: 6,
-      armorClass: 21,
-      // 12 + 19 x 7, 20 x 7 for Constitution, 40 from Boon of Fortitude.
-      hitPoints: 325,
-      speed: 40,
-    });
-    expect(s.attacks).toHaveLength(4);
-    expect(s.attacks[0]).toMatchObject({ toHit: 13, note: '+4 while raging' });
-  });
-
-  it('gains each ability score increase at its own level', () => {
-    const strengthAndConstitution = [3, 4, 8, 12, 16, 19].map((level) => {
-      const [str, , con] = scores(sheet(level));
-      return [str, con];
-    });
-    expect(strengthAndConstitution).toEqual([
-      [17, 16],
-      [18, 16],
-      [20, 16],
-      [20, 18],
-      [20, 20],
-      [21, 20],
-    ]);
-  });
-
-  it('adds what the species gives', () => {
-    expect(sheet(5, { species: 'Dwarf' }).hitPoints).toBe(sheet(5).hitPoints + 5);
-    expect(sheet(1, { species: 'Goliath', lineage: 'Hill Giant' }).speed).toBe(35);
-    expect(sheet(1, { species: 'Elf', lineage: 'Drow' }).darkvision).toBe(120);
-    const elf = (level: number) => features(sheet(level, { species: 'Elf', lineage: 'Drow' }));
-    expect(elf(2)).not.toContain('Elven Lineage (Drow): Faerie Fire');
-    expect(elf(3)).toContain('Elven Lineage (Drow): Faerie Fire');
-  });
-
-  it('adds what the background gives', () => {
-    expect(sheet(5, { background: 'Farmer' }).hitPoints).toBe(sheet(5).hitPoints + 10);
-    expect(sheet(5, { background: 'Criminal' }).initiative).toBe(5);
-    expect(features(sheet(1, { background: 'Acolyte' }))).toContain('Magic Initiate (Cleric)');
-  });
-
-  it('gives a Human a second Origin feat that differs from the background one', () => {
-    expect(features(sheet(1, { species: 'Human' }))).toContain('Tough');
-    expect(features(sheet(1, { species: 'Human', background: 'Farmer' }))).toEqual(
-      expect.arrayContaining(['Tough', 'Alert']),
-    );
-  });
-
-  it('is complete and never gets worse, for every species, background and level', () => {
-    for (const [species, lineage] of SPECIES) {
-      for (const background of Object.keys(BACKGROUNDS)) {
-        let previous: CharacterSheet | null = null;
-        for (let level = 1; level <= MAX_LEVEL; level++) {
-          const s = sheet(level, { species, lineage, background });
-          const label = `${species} ${lineage} ${background} ${level}`;
-          const skilled = ['Charlatan', 'Noble', 'Scribe'].includes(background) ? 3 : 0;
-          const skill = species === 'Human' || species === 'Elf' ? 1 : 0;
-          expect(proficient(s).length, label).toBe(4 + skilled + skill + (level >= 3 ? 1 : 0));
-          expect(JSON.stringify(s), label).not.toMatch(/undefined|NaN/);
-          if (previous) {
-            expect(s.hitPoints, label).toBeGreaterThan(previous.hitPoints);
-            expect(s.armorClass, label).toBeGreaterThanOrEqual(previous.armorClass);
-            expect(proficient(s), label).toEqual(expect.arrayContaining(proficient(previous)));
-          }
-          previous = s;
-        }
+  it('adds species and background without touching what was typed', () => {
+    const levels = filledIn();
+    const profiles = everyProfile([]);
+    expect(new Set(profiles.map((p) => p.species)).size).toBe(10);
+    expect(new Set(profiles.map((p) => p.background)).size).toBe(16);
+    for (const profile of profiles) {
+      const sheet = characterSheet(profile, levels, MAX_LEVEL);
+      expect(sheet.content).toEqual(contentAt(levels, MAX_LEVEL));
+      for (const { name, text } of sheet.additions.flatMap((a) => a.entries)) {
+        expect(`${name} ${text}`, JSON.stringify(profile)).not.toContain('undefined');
       }
     }
   });

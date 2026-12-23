@@ -672,6 +672,22 @@ const ADVENTURER: Question = {
   ],
 };
 
+function resultsOf(question: Question): string[] {
+  return (question.options ?? []).flatMap((option) =>
+    option.next ? resultsOf(option.next) : (option.result ?? []),
+  );
+}
+
+/** Every class build the questionnaire can lead to, sorted by class and then by name. */
+export const BUILD_NAMES: readonly string[] = [...new Set(resultsOf(ADVENTURER))].sort(
+  (a, b) => className(a).localeCompare(className(b)) || a.localeCompare(b),
+);
+
+/** The class a build belongs to: the last word of its name. */
+function className(build: string): string {
+  return build.slice(build.lastIndexOf(' ') + 1);
+}
+
 const WHO = 'Who are you?';
 
 const TOPICS: Topic[] = [

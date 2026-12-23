@@ -28,6 +28,12 @@
   gap: 6px;
 }
 
+.builds-link {
+  color: inherit;
+  font-size: 13px;
+  text-align: center;
+}
+
 .characters {
   flex: 1;
   min-height: 0;
