@@ -19,6 +19,8 @@ export interface QuestionnaireCharacter {
   id: string;
   kind: 'questionnaire';
   profile: QuestionnaireResult;
+  /** Character level, 1 to 20: which sheet to show. */
+  level: number;
 }
 
 /** Everything the Characters app saves. */

@@ -1,0 +1,102 @@
+:host {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.sheet {
+  max-width: 44rem;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--color-bg);
+  box-shadow: var(--shadow-inset-panel);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+h3,
+h4,
+h5,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+h3 {
+  font-size: 18px;
+}
+
+h4,
+caption {
+  margin: 18px 0 6px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: left;
+}
+
+h5 {
+  font-size: 14px;
+}
+
+.level {
+  font-size: 12px;
+  font-weight: normal;
+  opacity: 0.8;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+
+  dt {
+    font-size: 12px;
+    opacity: 0.8;
+  }
+
+  dd {
+    font-weight: bold;
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 3px 8px 3px 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.skills {
+  columns: 2;
+  list-style: none;
+}
+
+.proficient {
+  font-weight: bold;
+}
+
+.lines dt,
+.lines dd {
+  display: inline;
+}
+
+.lines dt::after {
+  content: ':';
+  margin-right: 4px;
+}
+
+.feature {
+  margin-bottom: 10px;
+
+  p {
+    white-space: pre-line;
+  }
+}

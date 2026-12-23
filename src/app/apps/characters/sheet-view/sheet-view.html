@@ -1,0 +1,132 @@
+@let s = sheet();
+<div class="sheet">
+  <h3>Level {{ s.level }} {{ s.className }}{{ s.subclass ? ', ' + s.subclass : '' }}</h3>
+
+  <dl class="facts">
+    <div>
+      <dt>Armor Class</dt>
+      <dd>{{ s.armorClass }} ({{ s.armorNote }})</dd>
+    </div>
+    <div>
+      <dt>Hit Points</dt>
+      <dd>{{ s.hitPoints }} ({{ s.hitDice }})</dd>
+    </div>
+    <div>
+      <dt>Speed</dt>
+      <dd>{{ s.speed }} ft.</dd>
+    </div>
+    <div>
+      <dt>Initiative</dt>
+      <dd>{{ signed(s.initiative) }}</dd>
+    </div>
+    <div>
+      <dt>Proficiency Bonus</dt>
+      <dd>{{ signed(s.proficiencyBonus) }}</dd>
+    </div>
+    <div>
+      <dt>Passive Perception</dt>
+      <dd>{{ s.passivePerception }}</dd>
+    </div>
+    <div>
+      <dt>Darkvision</dt>
+      <dd>{{ s.darkvision ? s.darkvision + ' ft.' : 'None' }}</dd>
+    </div>
+    <div>
+      <dt>Size</dt>
+      <dd>{{ s.size }}</dd>
+    </div>
+    @for (resource of s.resources; track resource.label) {
+      <div>
+        <dt>{{ resource.label }}</dt>
+        <dd>{{ resource.value }}</dd>
+      </div>
+    }
+  </dl>
+
+  <table>
+    <caption>
+      Abilities
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Ability</th>
+        <th scope="col">Score</th>
+        <th scope="col">Modifier</th>
+        <th scope="col">Saving throw</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (ability of s.abilities; track ability.name) {
+        <tr>
+          <th scope="row">{{ ability.name }}</th>
+          <td>{{ ability.score }}</td>
+          <td>{{ signed(ability.modifier) }}</td>
+          <td>{{ signed(ability.save) }}{{ ability.saveProficient ? ' (proficient)' : '' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <table>
+    <caption>
+      Attacks
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Weapon</th>
+        <th scope="col">To hit</th>
+        <th scope="col">Damage</th>
+        <th scope="col">Properties</th>
+        <th scope="col">Mastery</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (attack of s.attacks; track attack.name) {
+        <tr>
+          <th scope="row">{{ attack.name }}</th>
+          <td>{{ signed(attack.toHit) }}</td>
+          <td>{{ attack.damage }} ({{ attack.note }})</td>
+          <td>{{ attack.properties }}</td>
+          <td>{{ attack.mastery }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <h4>Skills</h4>
+  <ul class="skills">
+    @for (skill of s.skills; track skill.name) {
+      <li [class.proficient]="skill.proficient">
+        {{ skill.name }} {{ signed(skill.bonus) }}{{ skill.proficient ? ' (proficient)' : '' }}
+      </li>
+    }
+  </ul>
+
+  <h4>Proficiencies</h4>
+  <dl class="lines">
+    @for (item of s.proficiencies; track item.label) {
+      <div>
+        <dt>{{ item.label }}</dt>
+        <dd>{{ item.value }}</dd>
+      </div>
+    }
+  </dl>
+
+  @for (section of s.sections; track section.title) {
+    <h4>{{ section.title }}</h4>
+    @for (feature of section.features; track $index) {
+      <section class="feature">
+        <h5>
+          {{ feature.name }}
+          @if (feature.level > 1) {
+            <span class="level">level {{ feature.level }}</span>
+          }
+        </h5>
+        <p>{{ feature.text }}</p>
+      </section>
+    }
+  }
+
+  <h4>Equipment</h4>
+  <p>{{ s.equipment.join(', ') }}, {{ s.gold }} GP</p>
+</div>

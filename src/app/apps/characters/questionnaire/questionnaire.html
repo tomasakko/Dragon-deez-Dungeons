@@ -40,6 +40,9 @@
 } @else if (result(); as r) {
   <p class="section">Your character</p>
   <h2 #focusTarget tabindex="-1">{{ r.name }}</h2>
+  @if (picksLevel()) {
+    <app-level-picker [(level)]="level" />
+  }
   <app-profile-summary [profile]="r" />
   <div class="actions">
     <button type="button" (click)="back()">Back</button>

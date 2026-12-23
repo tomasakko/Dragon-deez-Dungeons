@@ -49,10 +49,16 @@ export class CharactersStore {
     return character.id;
   }
 
-  createFromQuestionnaire(profile: QuestionnaireResult): string {
-    const character: Character = { id: newId(), kind: 'questionnaire', profile };
+  createFromQuestionnaire(profile: QuestionnaireResult, level: number): string {
+    const character: Character = { id: newId(), kind: 'questionnaire', profile, level };
     this.commit({ characters: [...this.state().characters, character] });
     return character.id;
+  }
+
+  setLevel(id: string, level: number): void {
+    this.commit({
+      characters: this.state().characters.map((c) => (c.id === id ? { ...c, level } : c)),
+    });
   }
 
   setStatblock(id: string, statblock: Statblock): void {
