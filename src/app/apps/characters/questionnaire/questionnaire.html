@@ -40,8 +40,8 @@
 } @else if (result(); as r) {
   <p class="section">Your character</p>
   <h2 #focusTarget tabindex="-1">{{ r.name }}</h2>
-  @if (picksLevel()) {
-    <app-level-picker [(level)]="level" />
+  @if (levels().length > 0) {
+    <app-level-picker [levels]="levels()" [level]="level()" (levelChange)="pickLevel($event)" />
   }
   <app-profile-summary [profile]="r" />
   <div class="actions">

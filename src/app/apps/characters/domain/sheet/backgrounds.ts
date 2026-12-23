@@ -1,12 +1,7 @@
-import type { Ability } from '../../../../shared/creatures/statblock';
-import type { Skill, SpellList } from './rules';
-
 export interface Background {
-  /** One goes up by 2 and another by 1. */
-  abilities: readonly [Ability, Ability, Ability];
-  /** An Origin feat, or the spell list of Magic Initiate. */
-  feat: string | { magicInitiate: SpellList };
-  skills: readonly [Skill, Skill];
+  /** An Origin feat from feats.ts. */
+  feat: string;
+  skills: readonly [string, string];
   tool: string;
   gear: readonly string[];
   gold: number;
@@ -14,8 +9,7 @@ export interface Background {
 
 export const BACKGROUNDS: Record<string, Background> = {
   Acolyte: {
-    abilities: ['int', 'wis', 'cha'],
-    feat: { magicInitiate: 'Cleric' },
+    feat: 'Magic Initiate (Cleric)',
     skills: ['Insight', 'Religion'],
     tool: "Calligrapher's Supplies",
     gear: [
@@ -28,15 +22,13 @@ export const BACKGROUNDS: Record<string, Background> = {
     gold: 8,
   },
   Artisan: {
-    abilities: ['str', 'dex', 'int'],
     feat: 'Crafter',
     skills: ['Investigation', 'Persuasion'],
-    tool: "Smith's Tools",
-    gear: ["Smith's Tools", '2 Pouches', "Traveler's Clothes"],
+    tool: "Artisan's Tools",
+    gear: ["Artisan's Tools", '2 Pouches', "Traveler's Clothes"],
     gold: 32,
   },
   Charlatan: {
-    abilities: ['dex', 'con', 'cha'],
     feat: 'Skilled',
     skills: ['Deception', 'Sleight of Hand'],
     tool: 'Forgery Kit',
@@ -44,7 +36,6 @@ export const BACKGROUNDS: Record<string, Background> = {
     gold: 15,
   },
   Criminal: {
-    abilities: ['dex', 'con', 'int'],
     feat: 'Alert',
     skills: ['Sleight of Hand', 'Stealth'],
     tool: "Thieves' Tools",
@@ -52,15 +43,13 @@ export const BACKGROUNDS: Record<string, Background> = {
     gold: 16,
   },
   Entertainer: {
-    abilities: ['str', 'dex', 'cha'],
     feat: 'Musician',
     skills: ['Acrobatics', 'Performance'],
-    tool: 'Horn',
-    gear: ['Horn', '2 Costumes', 'Mirror', 'Perfume', "Traveler's Clothes"],
+    tool: 'Musical Instrument',
+    gear: ['Musical Instrument', '2 Costumes', 'Mirror', 'Perfume', "Traveler's Clothes"],
     gold: 11,
   },
   Farmer: {
-    abilities: ['str', 'con', 'wis'],
     feat: 'Tough',
     skills: ['Animal Handling', 'Nature'],
     tool: "Carpenter's Tools",
@@ -75,15 +64,14 @@ export const BACKGROUNDS: Record<string, Background> = {
     gold: 30,
   },
   Guard: {
-    abilities: ['str', 'int', 'wis'],
     feat: 'Alert',
     skills: ['Athletics', 'Perception'],
-    tool: 'Dice Set',
+    tool: 'Gaming Set',
     gear: [
       'Spear',
       'Light Crossbow',
       '20 Bolts',
-      'Dice Set',
+      'Gaming Set',
       'Hooded Lantern',
       'Manacles',
       'Quiver',
@@ -92,8 +80,7 @@ export const BACKGROUNDS: Record<string, Background> = {
     gold: 12,
   },
   Guide: {
-    abilities: ['dex', 'con', 'wis'],
-    feat: { magicInitiate: 'Druid' },
+    feat: 'Magic Initiate (Druid)',
     skills: ['Stealth', 'Survival'],
     tool: "Cartographer's Tools",
     gear: [
@@ -108,7 +95,6 @@ export const BACKGROUNDS: Record<string, Background> = {
     gold: 3,
   },
   Hermit: {
-    abilities: ['con', 'wis', 'cha'],
     feat: 'Healer',
     skills: ['Medicine', 'Religion'],
     tool: 'Herbalism Kit',
@@ -124,7 +110,6 @@ export const BACKGROUNDS: Record<string, Background> = {
     gold: 16,
   },
   Merchant: {
-    abilities: ['con', 'int', 'cha'],
     feat: 'Lucky',
     skills: ['Animal Handling', 'Persuasion'],
     tool: "Navigator's Tools",
@@ -132,16 +117,14 @@ export const BACKGROUNDS: Record<string, Background> = {
     gold: 22,
   },
   Noble: {
-    abilities: ['str', 'int', 'cha'],
     feat: 'Skilled',
     skills: ['History', 'Persuasion'],
-    tool: 'Dice Set',
-    gear: ['Dice Set', 'Fine Clothes', 'Perfume'],
+    tool: 'Gaming Set',
+    gear: ['Gaming Set', 'Fine Clothes', 'Perfume'],
     gold: 29,
   },
   Sage: {
-    abilities: ['con', 'int', 'wis'],
-    feat: { magicInitiate: 'Wizard' },
+    feat: 'Magic Initiate (Wizard)',
     skills: ['Arcana', 'History'],
     tool: "Calligrapher's Supplies",
     gear: [
@@ -154,7 +137,6 @@ export const BACKGROUNDS: Record<string, Background> = {
     gold: 8,
   },
   Sailor: {
-    abilities: ['str', 'dex', 'wis'],
     feat: 'Tavern Brawler',
     skills: ['Acrobatics', 'Perception'],
     tool: "Navigator's Tools",
@@ -162,7 +144,6 @@ export const BACKGROUNDS: Record<string, Background> = {
     gold: 20,
   },
   Scribe: {
-    abilities: ['dex', 'int', 'wis'],
     feat: 'Skilled',
     skills: ['Investigation', 'Perception'],
     tool: "Calligrapher's Supplies",
@@ -176,15 +157,14 @@ export const BACKGROUNDS: Record<string, Background> = {
     gold: 23,
   },
   Soldier: {
-    abilities: ['str', 'dex', 'con'],
     feat: 'Savage Attacker',
     skills: ['Athletics', 'Intimidation'],
-    tool: 'Dice Set',
+    tool: 'Gaming Set',
     gear: [
       'Spear',
       'Shortbow',
       '20 Arrows',
-      'Dice Set',
+      'Gaming Set',
       "Healer's Kit",
       'Quiver',
       "Traveler's Clothes",
@@ -192,11 +172,17 @@ export const BACKGROUNDS: Record<string, Background> = {
     gold: 14,
   },
   Wayfarer: {
-    abilities: ['dex', 'wis', 'cha'],
     feat: 'Lucky',
     skills: ['Insight', 'Stealth'],
     tool: "Thieves' Tools",
-    gear: ['2 Daggers', "Thieves' Tools", 'Dice Set', 'Bedroll', '2 Pouches', "Traveler's Clothes"],
+    gear: [
+      '2 Daggers',
+      "Thieves' Tools",
+      'Gaming Set',
+      'Bedroll',
+      '2 Pouches',
+      "Traveler's Clothes",
+    ],
     gold: 16,
   },
 };

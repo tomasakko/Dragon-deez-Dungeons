@@ -1,4 +1,13 @@
-import type { Feature, Skill } from './rules';
+/**
+ * Text from the free rules (SRD 5.2.1, CC BY 4.0) is used in full and credited in the Help dialog.
+ * What is only in the Player's Handbook is summarised in our own words: don't paste book text here.
+ */
+export interface Feature {
+  name: string;
+  /** The character level it is gained at. */
+  level: number;
+  text: string;
+}
 
 export interface Species {
   size: string;
@@ -6,11 +15,6 @@ export interface Species {
   /** In feet; 0 for none. */
   darkvision: number;
   traits: Feature[];
-  hitPointsPerLevel?: number;
-  /** One extra skill, from these or from all skills. */
-  skill?: readonly Skill[] | 'any';
-  /** Gives an Origin feat of choice. */
-  originFeat?: boolean;
 }
 
 const trait = (name: string, text: string, level = 1): Feature => ({ name, level, text });
@@ -29,7 +33,7 @@ function spellLineage(name: string, benefit: string, spells: [string, string]): 
   return [
     trait(
       name,
-      `${benefit}\nWisdom is your spellcasting ability for the spells you cast with this trait.`,
+      `${benefit}\nIntelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait.`,
     ),
     spell(spells[0], 3),
     spell(spells[1], 5),
@@ -153,7 +157,6 @@ const SPECIES: Record<string, (lineage: string) => Species> = {
     size: 'Medium',
     speed: 30,
     darkvision: 120,
-    hitPointsPerLevel: 1,
     traits: [
       darkvision(120),
       trait(
@@ -174,7 +177,6 @@ const SPECIES: Record<string, (lineage: string) => Species> = {
     size: 'Medium',
     speed: lineage === 'Wood Elf' ? 35 : 30,
     darkvision: lineage === 'Drow' ? 120 : 60,
-    skill: ['Insight', 'Perception', 'Survival'],
     traits: [
       darkvision(lineage === 'Drow' ? 120 : 60),
       ...ELVEN_LINEAGE[lineage],
@@ -201,7 +203,7 @@ const SPECIES: Record<string, (lineage: string) => Species> = {
       ),
       trait(
         `Gnomish Lineage (${lineage})`,
-        `${GNOMISH_LINEAGE[lineage]}\nWisdom is your spellcasting ability for the spells you cast with this trait.`,
+        `${GNOMISH_LINEAGE[lineage]}\nIntelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait.`,
       ),
     ],
   }),
@@ -252,8 +254,6 @@ const SPECIES: Record<string, (lineage: string) => Species> = {
     size: 'Medium',
     speed: 30,
     darkvision: 0,
-    skill: 'any',
-    originFeat: true,
     traits: [
       trait('Resourceful', 'You gain Heroic Inspiration whenever you finish a Long Rest.'),
       trait('Skillful', 'You gain proficiency in one skill of your choice.'),

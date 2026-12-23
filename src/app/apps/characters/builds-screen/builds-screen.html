@@ -1,0 +1,188 @@
+<div class="screen ui-page-form">
+  <aside class="list-pane" aria-label="Builds">
+    <a routerLink="/characters">Back to characters</a>
+    <button type="button" (click)="download()">Download all builds</button>
+    <ul class="builds">
+      @for (item of builds(); track item.name) {
+        <li>
+          <button
+            type="button"
+            class="build"
+            [attr.aria-pressed]="item.name === build()"
+            (click)="select(item.name)"
+          >
+            {{ item.name }}
+            <span class="count">{{ item.finished }} of {{ levels.length }} levels finished</span>
+          </button>
+        </li>
+      }
+    </ul>
+  </aside>
+
+  <section class="detail">
+    @if (error(); as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+    <h2>{{ build() }}</h2>
+    <app-level-picker [levels]="levels" [(level)]="level" />
+    <p class="hint">
+      @if (level() === 1) {
+        What you fill in here carries on to the next levels.
+      } @else {
+        This starts as a copy of level {{ level() - 1 }}. Only change what is different.
+      }
+      Everything is saved as you type.
+    </p>
+    <label class="check">
+      <input type="checkbox" [checked]="finished()" (change)="setFinished($event)" />
+      Level {{ level() }} is finished, so players can pick it
+    </label>
+
+    @let fields = content().fields;
+    <div class="grid">
+      <label>
+        Subclass
+        <input type="text" [value]="fields.subclass ?? ''" (input)="setField('subclass', $event)" />
+      </label>
+      @for (fact of facts; track fact.key) {
+        <label>
+          {{ fact.label }}
+          <input
+            type="text"
+            [value]="fields[fact.key] ?? ''"
+            (input)="setField(fact.key, $event)"
+          />
+        </label>
+      }
+    </div>
+
+    <h3>Abilities</h3>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Ability</th>
+          <th scope="col">Score</th>
+          <th scope="col">Modifier</th>
+          <th scope="col">Saving throw</th>
+          <th scope="col">Proficient</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (ability of abilities; track ability.name) {
+          <tr>
+            <th scope="row">{{ ability.name }}</th>
+            <td>
+              <input
+                type="text"
+                [attr.aria-label]="ability.name + ' score'"
+                [value]="fields[ability.score] ?? ''"
+                (input)="setField(ability.score, $event)"
+              />
+            </td>
+            <td>
+              <input
+                type="text"
+                [attr.aria-label]="ability.name + ' modifier'"
+                [value]="fields[ability.modifier] ?? ''"
+                (input)="setField(ability.modifier, $event)"
+              />
+            </td>
+            <td>
+              <input
+                type="text"
+                [attr.aria-label]="ability.name + ' saving throw'"
+                [value]="fields[ability.save] ?? ''"
+                (input)="setField(ability.save, $event)"
+              />
+            </td>
+            <td>
+              <input
+                type="checkbox"
+                [attr.aria-label]="ability.name + ' saving throw proficient'"
+                [checked]="!!fields[ability.proficient]"
+                (change)="setProficient(ability.proficient, $event)"
+              />
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <h3>Skills</h3>
+    <p class="hint">Tick the skills this build is proficient in.</p>
+    <div class="grid">
+      @for (skill of skills; track skill.name) {
+        <div class="skill">
+          <input
+            type="checkbox"
+            [attr.aria-label]="skill.name + ' proficient'"
+            [checked]="!!fields[skill.proficient]"
+            (change)="setProficient(skill.proficient, $event)"
+          />
+          <label>
+            {{ skill.name }}
+            <input
+              type="text"
+              [value]="fields[skill.bonus] ?? ''"
+              (input)="setField(skill.bonus, $event)"
+            />
+          </label>
+        </div>
+      }
+    </div>
+
+    <h3>Proficiencies</h3>
+    <div class="grid">
+      @for (item of proficiencies; track item.key) {
+        <label>
+          {{ item.label }}
+          <input
+            type="text"
+            [value]="fields[item.key] ?? ''"
+            (input)="setField(item.key, $event)"
+          />
+        </label>
+      }
+    </div>
+
+    @for (list of lists; track list.key) {
+      <h3>{{ list.title }}</h3>
+      @for (item of content().items[list.key]; track item.id) {
+        <div class="item">
+          @for (column of list.columns; track column.key) {
+            <label [class.long]="column.long">
+              {{ column.label }}
+              @if (column.long) {
+                <textarea
+                  rows="4"
+                  [value]="item.values[column.key] ?? ''"
+                  (input)="setItem(list.key, item.id, column.key, $event)"
+                ></textarea>
+              } @else {
+                <input
+                  type="text"
+                  [value]="item.values[column.key] ?? ''"
+                  (input)="setItem(list.key, item.id, column.key, $event)"
+                />
+              }
+            </label>
+          }
+          <button type="button" class="danger" (click)="removeItem(list.key, item.id)">
+            Remove
+          </button>
+        </div>
+      }
+      <button type="button" (click)="addItem(list.key)">
+        Add to {{ list.title.toLowerCase() }}
+      </button>
+    }
+
+    <h3>Equipment</h3>
+    <textarea
+      rows="4"
+      aria-label="Equipment"
+      [value]="fields.equipment ?? ''"
+      (input)="setField('equipment', $event)"
+    ></textarea>
+  </section>
+</div>

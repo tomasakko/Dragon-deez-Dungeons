@@ -3,7 +3,7 @@ import type { Ability, Movement, StatEntry, Statblock } from '../../../shared/cr
 import type { Schema } from '../../../shared/storage/persisted-state';
 import type { Character, CharactersState } from './model';
 import type { Answer, QuestionnaireResult } from './questionnaire';
-import { MAX_LEVEL } from './sheet/rules';
+import { MAX_LEVEL } from './sheet/build-levels';
 
 /**
  * Saved Characters data.

@@ -9,9 +9,10 @@ import {
   viewChild,
 } from '@angular/core';
 import { followAnswers } from '../domain/questionnaire';
-import { hasSheet } from '../domain/sheet/sheet';
+import { finishedLevels, levelToShow } from '../domain/sheet/build-levels';
 import { LevelPicker } from '../level-picker/level-picker';
 import { ProfileSummary } from '../profile-summary/profile-summary';
+import { BuildsStore } from '../state/builds.store';
 import { CharactersStore } from '../state/characters.store';
 
 /** Asks one question at a time, then shows the character the answers lead to before saving it. */
@@ -23,6 +24,7 @@ import { CharactersStore } from '../state/characters.store';
 })
 export class Questionnaire {
   private readonly store = inject(CharactersStore);
+  private readonly builds = inject(BuildsStore);
 
   /** The new character's id. */
   readonly created = output<string>();
@@ -39,8 +41,12 @@ export class Questionnaire {
     const next = this.next();
     return 'result' in next ? next.result : null;
   });
-  protected readonly picksLevel = computed(() => hasSheet(this.result()?.build ?? ''));
-  protected readonly level = signal(1);
+  /** The levels that have a finished sheet for the build the answers lead to. */
+  protected readonly levels = computed(() =>
+    finishedLevels(this.builds.builds()[this.result()?.build ?? '']),
+  );
+  private readonly pickedLevel = signal(1);
+  protected readonly level = computed(() => levelToShow(this.levels(), this.pickedLevel()) ?? 1);
   protected readonly typed = signal('');
 
   private readonly focusTarget = viewChild<ElementRef<HTMLElement>>('focusTarget');
@@ -77,6 +83,10 @@ export class Questionnaire {
     }
     this.given.update((given) => given.slice(0, -1));
     this.typed.set(this.step()?.question.input ? last : '');
+  }
+
+  protected pickLevel(level: number): void {
+    this.pickedLevel.set(level);
   }
 
   protected save(): void {

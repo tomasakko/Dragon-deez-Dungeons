@@ -1,26 +1,29 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { Character, characterIcon, characterName, characterSummary } from '../domain/model';
+import { finishedLevels, levelToShow } from '../domain/sheet/build-levels';
 import { characterSheet } from '../domain/sheet/sheet';
 import { LevelPicker } from '../level-picker/level-picker';
 import { NewCharacter } from '../new-character/new-character';
 import { ProfileSummary } from '../profile-summary/profile-summary';
 import { SheetView } from '../sheet-view/sheet-view';
 import { StatblockPanel } from '../statblock-panel/statblock-panel';
+import { BuildsStore } from '../state/builds.store';
 import { CharactersStore } from '../state/characters.store';
 import { ConfirmService } from '@tomasakko/suite-ui-angular';
 
 /** The Characters app: every character on the left, the selected one (or a new one) on the right. */
 @Component({
   selector: 'app-characters-screen',
-  imports: [LevelPicker, NewCharacter, ProfileSummary, SheetView, StatblockPanel],
+  imports: [LevelPicker, NewCharacter, ProfileSummary, RouterLink, SheetView, StatblockPanel],
   templateUrl: './characters-screen.html',
   styleUrl: './characters-screen.css',
 })
 export class CharactersScreen {
   private readonly store = inject(CharactersStore);
+  private readonly builds = inject(BuildsStore);
   private readonly router = inject(Router);
   private readonly confirm = inject(ConfirmService);
 
@@ -31,12 +34,23 @@ export class CharactersScreen {
     },
   );
   protected readonly selected = computed(() => this.store.find(this.selectedId()) ?? null);
-  /** Null for statblocks, and for class builds that have no sheet yet. */
-  protected readonly sheet = computed(() => {
+  protected readonly canFillInBuilds = this.builds.canEdit;
+  /** The levels of the selected character's build that have a finished sheet. */
+  protected readonly levels = computed(() => {
     const character = this.selected();
     return character?.kind === 'questionnaire'
-      ? characterSheet(character.profile, character.level)
-      : null;
+      ? finishedLevels(this.builds.builds()[character.profile.build])
+      : [];
+  });
+  /** Null for statblocks, and for class builds without a finished level. */
+  protected readonly sheet = computed(() => {
+    const character = this.selected();
+    if (character?.kind !== 'questionnaire') {
+      return null;
+    }
+    const level = levelToShow(this.levels(), character.level);
+    const build = this.builds.builds()[character.profile.build];
+    return build && level ? characterSheet(character.profile, build, level) : null;
   });
   /** A link to a character that no longer exists (deleted, or another project loaded). */
   protected readonly missing = computed(() => !!this.selectedId() && !this.selected());
