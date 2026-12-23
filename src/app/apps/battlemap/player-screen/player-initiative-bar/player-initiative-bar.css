@@ -6,9 +6,9 @@
 
 .initiative {
   overflow: auto hidden;
-  background: Canvas;
-  color: CanvasText;
-  border-top: 1px solid;
+  background: var(--color-bg);
+  color: var(--color-text);
+  border-top: 2px solid var(--color-accent);
 
   ol {
     display: flex;
@@ -38,7 +38,12 @@
     object-fit: cover;
   }
 
+  &.player {
+    color: var(--color-accent-alt);
+  }
+
   &.active {
+    color: var(--color-accent);
     font-weight: bold;
   }
 

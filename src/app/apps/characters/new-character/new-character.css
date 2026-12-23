@@ -18,10 +18,12 @@ h2 {
 }
 
 .choice {
+  --choice-color: var(--color-accent-alt);
   display: grid;
   align-content: start;
   gap: 10px;
   padding: 18px;
+  border-top: 3px solid var(--choice-color);
   border-radius: 10px;
   background: var(--color-bg);
   box-shadow: var(--shadow-float);
@@ -48,10 +50,18 @@ h2 {
   }
 }
 
+.choice.main {
+  --choice-color: var(--color-accent);
+}
+
+.choice.enemy {
+  --choice-color: var(--color-loss);
+}
+
 .icon.big {
   width: 40px;
   height: 40px;
-  font-size: 40px;
+  color: var(--choice-color);
 }
 
 .error {

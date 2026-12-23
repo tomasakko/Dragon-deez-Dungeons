@@ -3,6 +3,7 @@ import { ABILITIES, MOVEMENTS } from '../../statblock';
 import type { Ability, Movement, Statblock } from '../../statblock';
 import { StatblockEntries } from '../statblock-entries/statblock-entries';
 import type { EntryChange } from '../statblock-entries/statblock-entries';
+import { GameIcon } from '../../../../shared/ui/game-icon/game-icon';
 
 export type EntryKey = 'traits' | 'actions';
 export interface StatblockSection {
@@ -24,7 +25,7 @@ type NumberKey = 'armorClass' | 'hitPoints';
 
 @Component({
   selector: 'app-statblock-editor',
-  imports: [StatblockEntries],
+  imports: [GameIcon, StatblockEntries],
   templateUrl: './statblock-editor.html',
   styleUrl: './statblock-editor.css',
 })

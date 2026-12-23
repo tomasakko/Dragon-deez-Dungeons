@@ -27,9 +27,18 @@
       <span class="visually-hidden">Project menu</span>
     </summary>
     <div class="menu">
-      <button type="button" (click)="newProject()">New project</button>
-      <button type="button" (click)="save()">Save project</button>
-      <button type="button" (click)="openFilePicker()">Load project</button>
+      <button type="button" (click)="newProject()">
+        <app-game-icon name="scroll-unfurled" />
+        New project
+      </button>
+      <button type="button" (click)="save()">
+        <app-game-icon name="save" />
+        Save project
+      </button>
+      <button type="button" (click)="openFilePicker()">
+        <app-game-icon name="open-folder" />
+        Load project
+      </button>
     </div>
   </details>
 </div>

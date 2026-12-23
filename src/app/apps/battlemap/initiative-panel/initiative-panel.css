@@ -58,7 +58,8 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--color-text);
+  /* Lighter than the plain red, which is hard to read this small. */
+  color: color-mix(in srgb, var(--color-loss) 55%, white);
   font: inherit;
   font-size: 11px;
   text-decoration: underline;

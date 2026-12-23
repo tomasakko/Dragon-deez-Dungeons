@@ -10,6 +10,7 @@ import {
 import { MarkerGlyph } from '../../marker-glyph/marker-glyph';
 import { WorldmapStore } from '../../state/worldmap.store';
 import { BattlemapLinks } from '../battlemap-links';
+import { GameIcon } from '../../../../shared/ui/game-icon/game-icon';
 
 type ColorKey = 'color' | 'border';
 type OptionKey = 'font' | 'size';
@@ -19,7 +20,7 @@ const HEX = /^#[0-9a-f]{6}$/i;
 /** A marker's popup on the DM's world map: name, visibility, look, and a linked battlemap. */
 @Component({
   selector: 'app-marker-popup',
-  imports: [MarkerGlyph],
+  imports: [GameIcon, MarkerGlyph],
   templateUrl: './marker-popup.html',
   styleUrl: './marker-popup.css',
 })

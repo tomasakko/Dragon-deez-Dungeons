@@ -26,12 +26,13 @@ import { WorldmapLeaflet } from './leaflet-map';
 import { MarkerGlyph } from '../marker-glyph/marker-glyph';
 import { MarkerPopup } from './marker-popup/marker-popup';
 import { ConfirmService, FileButton } from '@tomasakko/suite-ui-angular';
+import { GameIcon } from '../../../shared/ui/game-icon/game-icon';
 
 const APP_ID = 'worldmap';
 
 @Component({
   selector: 'app-worldmap-screen',
-  imports: [FileButton, MapUploadDialog, MarkerGlyph],
+  imports: [GameIcon, FileButton, MapUploadDialog, MarkerGlyph],
   providers: [BattlemapLinks],
   templateUrl: './worldmap-screen.html',
   styleUrl: './worldmap-screen.css',

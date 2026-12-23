@@ -5,8 +5,8 @@
 
 .section {
   margin: 0 0 4px;
+  color: var(--color-accent);
   font-size: 13px;
-  opacity: 0.8;
 }
 
 h2 {

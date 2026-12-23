@@ -1,4 +1,5 @@
 import type { Signal } from '@angular/core';
+import type { GameIconName } from '../../shared/ui/game-icon/game-icon-art';
 
 /** One thing the search bar can find, e.g. a map, a marker or a creature. */
 export interface SearchItem {
@@ -7,8 +8,7 @@ export interface SearchItem {
   /** Maps are listed first, then what's on them. */
   readonly kind: 'map' | 'entry';
   readonly label: string;
-  /** Material Symbols name. */
-  readonly icon: string;
+  readonly icon: GameIconName;
   /** Grey text after the label: the map an entry is on. Maps get their app's name instead when another map has the same name. */
   readonly context?: string;
   /** For maps: what kind of map this is, e.g. "worldmap", shown when names clash. */

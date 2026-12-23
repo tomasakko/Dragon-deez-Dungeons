@@ -27,6 +27,7 @@
       <button
         type="button"
         class="tool"
+        [class.shown]="shared()"
         [attr.aria-label]="shared() ? 'Hide map from players' : 'Show map to players'"
         [attr.title]="shared() ? 'Shown to players – click to hide' : 'Hidden from players – click to show'"
         [attr.aria-pressed]="shared()"
@@ -43,7 +44,7 @@
         [attr.aria-pressed]="placing()"
         (click)="togglePlacing()"
       >
-        <span class="icon" aria-hidden="true">add_location_alt</span>
+        <app-game-icon name="position-marker" />
       </button>
       <button
         type="button"
@@ -58,7 +59,7 @@
         [attr.aria-pressed]="ambientAnimated()"
         (click)="toggleAmbience()"
       >
-        <span class="icon" aria-hidden="true">cloud</span>
+        <app-game-icon name="sun-cloud" />
       </button>
     </div>
 
@@ -70,6 +71,7 @@
         [attr.aria-expanded]="markersOpen()"
         (click)="markersOpen.set(!markersOpen())"
       >
+        <app-game-icon name="position-marker" />
         <span>Markers</span>
         <span class="ui-drawer-caret" aria-hidden="true"></span>
       </button>

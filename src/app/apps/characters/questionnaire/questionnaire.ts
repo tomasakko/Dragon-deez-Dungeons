@@ -14,11 +14,12 @@ import { LevelPicker } from '../level-picker/level-picker';
 import { ProfileSummary } from '../profile-summary/profile-summary';
 import { BuildsStore } from '../state/builds.store';
 import { CharactersStore } from '../state/characters.store';
+import { GameIcon } from '../../../shared/ui/game-icon/game-icon';
 
 /** Asks one question at a time, then shows the character the answers lead to before saving it. */
 @Component({
   selector: 'app-questionnaire',
-  imports: [LevelPicker, ProfileSummary],
+  imports: [GameIcon, LevelPicker, ProfileSummary],
   templateUrl: './questionnaire.html',
   styleUrl: './questionnaire.css',
 })

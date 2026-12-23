@@ -46,6 +46,9 @@
   <app-profile-summary [profile]="r" />
   <div class="actions">
     <button type="button" (click)="back()">Back</button>
-    <button type="button" class="primary" (click)="save()">Save character</button>
+    <button type="button" class="primary" (click)="save()">
+      <app-game-icon name="save" />
+      Save character
+    </button>
   </div>
 }

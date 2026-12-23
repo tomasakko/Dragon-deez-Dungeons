@@ -9,9 +9,11 @@ import {
 } from '@angular/core';
 import { ProjectService } from '../project.service';
 import { ConfirmService } from '@tomasakko/suite-ui-angular';
+import { GameIcon } from '../../shared/ui/game-icon/game-icon';
 
 /** Project name (click to rename) with a dropdown for saving and loading the project file. */
 @Component({
+  imports: [GameIcon],
   selector: 'app-project-menu',
   templateUrl: './project-menu.html',
   styleUrl: './project-menu.css',
