@@ -59,6 +59,10 @@
           <p class="kind">NPC / enemy statblock</p>
         </div>
         <div class="actions">
+          <button type="button" (click)="duplicate(character)">
+            <span class="icon" aria-hidden="true">content_copy</span>
+            Duplicate
+          </button>
           <button type="button" class="danger" (click)="remove(character)">
             <span class="icon" aria-hidden="true">delete</span>
             Delete
